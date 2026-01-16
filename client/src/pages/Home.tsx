@@ -19,17 +19,21 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+      {/* Top Bar */}
+      <div className="fixed top-0 left-0 right-0 z-50 bg-black/90 border-b border-white/5 h-8 flex items-center justify-center md:justify-end px-6">
+        <Link href="/business" className="text-[10px] md:text-xs font-medium text-muted-foreground hover:text-primary transition-colors tracking-wider uppercase">
+          Für Gewerbekunden: Fotospiegel kaufen
+        </Link>
+      </div>
+
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-white/5">
-        <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <img src="/images/logo-cropped.png" alt="Augenblick Events" className="h-6 md:h-12 w-auto max-w-[160px] md:max-w-none" />
+      <nav className="fixed top-8 left-0 right-0 z-40 bg-background/80 backdrop-blur-md border-b border-white/5">
+        <div className="container mx-auto px-6 py-3 flex justify-between items-center">
+          <div className="flex items-center">
+            <img src="/images/logo-cropped.png" alt="Augenblick Events" className="h-8 md:h-12 w-auto" />
           </div>
-          <div className="flex items-center gap-3 md:gap-6">
-            <Link href="/business" className="text-xs md:text-sm font-medium text-muted-foreground hover:text-primary transition-colors whitespace-nowrap">
-              B2B / KAUFEN
-            </Link>
-            <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10" asChild>
+          <div>
+            <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10 text-sm h-9 px-4" asChild>
               <a href="#contact">Termin prüfen</a>
             </Button>
           </div>
@@ -37,7 +41,7 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center pt-20">
+      <section className="relative min-h-screen flex items-center pt-28">
         <div className="absolute inset-0 z-0">
           <img 
             src="/images/hero-mirror-event.jpg" 
