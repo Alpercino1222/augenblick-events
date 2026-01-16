@@ -19,30 +19,22 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      {/* Top Bar */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-black/90 border-b border-white/5 h-10 flex items-center justify-center md:justify-end px-6">
-        <Link href="/business" className="flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full px-4 py-1 transition-all group">
-          <span className="text-[10px] md:text-xs font-bold text-primary tracking-wider uppercase">Für Gewerbekunden: Fotospiegel kaufen</span>
-          <ArrowRight className="w-3 h-3 text-primary group-hover:translate-x-0.5 transition-transform" />
-        </Link>
-      </div>
-
       {/* Navigation */}
-      <nav className="fixed top-10 left-0 right-0 z-40 bg-background/80 backdrop-blur-md border-b border-white/5">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-white/5">
         <div className="container mx-auto px-6 py-3 flex justify-between items-center">
           <div className="flex items-center">
             <img src="/images/logo-cropped.png" alt="Augenblick Events" className="h-7 md:h-12 w-auto" />
           </div>
           <div>
-            <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10 text-sm h-9 px-4" asChild>
-              <a href="#contact">Termin prüfen</a>
+            <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10 text-xs md:text-sm h-9 px-3 md:px-4" asChild>
+              <Link href="/business">Fotospiegel kaufen</Link>
             </Button>
           </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center pt-32">
+      <section className="relative min-h-screen flex items-center pt-20">
         <div className="absolute inset-0 z-0">
           <img 
             src="/images/hero-mirror-event.jpg" 
