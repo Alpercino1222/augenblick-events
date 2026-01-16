@@ -23,7 +23,7 @@ export default function Home() {
       <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-white/5">
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">
           <div className="flex items-center gap-2">
-            <img src="/images/logo-transparent.png" alt="Augenblick Events" className="h-16 md:h-20 w-auto" />
+            <img src="/images/logo-cropped.png" alt="Augenblick Events" className="h-6 md:h-12 w-auto max-w-[160px] md:max-w-none" />
           </div>
           <div className="flex items-center gap-3 md:gap-6">
             <Link href="/business" className="text-xs md:text-sm font-medium text-muted-foreground hover:text-primary transition-colors whitespace-nowrap">
