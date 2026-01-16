@@ -164,9 +164,9 @@ export default function Home() {
         
         <div className="container mx-auto px-6">
           <div className="max-w-5xl mx-auto">
-            <div className="flex flex-col lg:flex-row items-center gap-12 bg-card border border-white/10 rounded-[2.5rem] overflow-hidden shadow-2xl">
+            <div className="flex flex-col lg:flex-row items-stretch gap-0 lg:gap-12 bg-card border border-white/10 rounded-[2.5rem] overflow-hidden shadow-2xl">
               
-              <div className="lg:w-1/2 h-full min-h-[400px] relative">
+              <div className="w-full lg:w-1/2 min-h-[300px] lg:min-h-full relative">
                 <img src="/images/hero-mirror-event.jpg" alt="Mirror Event" className="absolute inset-0 w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent" />
                 <div className="absolute bottom-6 left-6 md:bottom-8 md:left-8 text-white max-w-[90%]">
@@ -175,7 +175,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="lg:w-1/2 p-10 lg:p-16 space-y-8">
+              <div className="w-full lg:w-1/2 p-8 md:p-10 lg:p-16 space-y-8">
                 <div>
                   <h3 className="font-serif text-2xl font-bold text-primary mb-2">Magic Mirror Miete</h3>
                   <div className="flex items-baseline gap-2">
