@@ -317,7 +317,7 @@ export default function Home() {
                     </div>
                     <div>
                       <p className="text-xs text-muted-foreground uppercase tracking-wider">Standort</p>
-                      <p className="font-medium">Osthofen, Deutschland</p>
+                      <p className="font-medium">67574 Osthofen (bei Worms)</p>
                     </div>
                   </div>
                 </div>
