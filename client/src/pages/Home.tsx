@@ -17,7 +17,7 @@ export default function Home() {
 
   const fadeIn = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+    visible: { opacity: 1, y: 0, transition: { duration: 0.4 } }
   };
 
   const staggerContainer = {
@@ -58,9 +58,9 @@ export default function Home() {
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/50 to-background z-10" />
           <img 
-            src="/images/wedding-couple-mirror.jpg" 
+            src="/images/hero-mirror-real.png" 
             alt="Wedding Couple Mirror" 
-            className="w-full h-full object-cover opacity-60 scale-105 animate-pulse-slow"
+            className="w-full h-full object-cover opacity-60 scale-105 "
           />
         </div>
         
@@ -77,7 +77,7 @@ export default function Home() {
             
             <motion.h1 variants={fadeIn} className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold leading-tight text-white drop-shadow-2xl">
               Unvergessliche <br/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-amber-200 to-primary animate-shimmer bg-[length:200%_auto]">Momente</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-amber-200 to-primary ">Momente</span>
             </motion.h1>
             
             <motion.p variants={fadeIn} className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed font-light">
@@ -169,8 +169,8 @@ export default function Home() {
               <div className="lg:w-1/2 h-full min-h-[400px] relative">
                 <img src="/images/hero-mirror-event.jpg" alt="Mirror Event" className="absolute inset-0 w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent" />
-                <div className="absolute bottom-8 left-8 text-white">
-                  <div className="font-serif text-3xl font-bold mb-2">Neueröffnungs-<br/>Angebot</div>
+                <div className="absolute bottom-6 left-6 md:bottom-8 md:left-8 text-white max-w-[90%]">
+                  <div className="font-serif text-2xl md:text-3xl font-bold mb-2 break-words hyphens-auto">Neueröffnungs-<br/>Angebot</div>
                   <p className="text-white/80">Sichern Sie sich jetzt unseren Startpreis!</p>
                 </div>
               </div>
