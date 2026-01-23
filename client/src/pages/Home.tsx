@@ -63,7 +63,7 @@ export default function Home() {
                 
                 <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-xl mx-auto md:mx-0 leading-relaxed">
                   Der Magic Mirror ist das Highlight für Hochzeiten, Geburtstage und Firmenfeiern. 
-                  Inklusive Druck-Flatrate, Requisiten und Auf- & Abbau.
+                  Inklusive Sofortdruck, Requisiten und Auf- & Abbau.
                 </p>
                 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
@@ -151,8 +151,8 @@ export default function Home() {
               },
               {
                 icon: <Printer className="w-6 h-6" />,
-                title: "Druck-Flatrate",
-                desc: "Druckt so viel ihr wollt! Keine Begrenzung der Ausdrucke. Jeder Gast bekommt sein Erinnerungsfoto sofort."
+                title: "500 Ausdrucke",
+                desc: "Bis zu 500 Ausdrucke inklusive! Das reicht locker für die ganze Nacht. Jeder Gast bekommt sein Erinnerungsfoto sofort."
               },
               {
                 icon: <Share2 className="w-6 h-6" />,
@@ -284,7 +284,7 @@ export default function Home() {
                 </li>
                 <li className="flex items-start gap-3 text-gray-700">
                   <Check className="w-5 h-5 text-primary shrink-0" />
-                  <span className="font-bold text-primary">Druck-Flatrate (Unbegrenzt)</span>
+                  <span className="font-bold text-primary">500 Ausdrucke inklusive</span>
                 </li>
                 <li className="flex items-start gap-3 text-gray-700">
                   <Check className="w-5 h-5 text-primary shrink-0" />
