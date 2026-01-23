@@ -111,7 +111,7 @@ export default function Home() {
               >
                 <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl shadow-gray-200 aspect-[4/5] md:aspect-square">
                   <img 
-                    src="/images/hero-mirror-event.jpg" 
+                    src="/images/hero-mirror-new.jpg" 
                     alt="Magic Mirror auf Hochzeit" 
                     className="w-full h-full object-cover"
                   />
