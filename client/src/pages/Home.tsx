@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { motion } from "framer-motion";
-import { ArrowRight, Calendar, Camera, Check, Heart, Mail, MapPin, PartyPopper, Phone, Sparkles, Star, X, Printer, Share2 } from "lucide-react";
+import { ArrowRight, Calendar, Camera, Check, Heart, Mail, MapPin, PartyPopper, Phone, Sparkles, Star, X, Printer, Share2, Image as ImageIcon, Zap } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
 
@@ -11,352 +11,405 @@ export default function Home() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, this would send data to a backend
     console.log("Form submitted:", formState);
     alert("Danke für Ihre Anfrage! Wir melden uns in Kürze.");
     setFormState({ name: "", email: "", date: "", message: "" });
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden font-sans">
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-white/5">
-        <div className="container mx-auto px-6 py-3 flex justify-between items-center">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm">
+        <div className="container mx-auto px-4 md:px-6 py-3 flex justify-between items-center">
           <div className="flex items-center">
-            <img src="/images/logo-cropped.png" alt="Augenblick Events" className="h-7 md:h-12 w-auto" />
+            {/* Logo - using dark version or filter for light bg if needed, assuming current logo works on light or needs filter */}
+            <img src="/images/logo-cropped.png" alt="Augenblick Events" className="h-8 md:h-10 w-auto filter invert brightness-0" /> 
           </div>
-          <div>
-            <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10 text-xs md:text-sm h-9 px-3 md:px-4" asChild>
-              <Link href="/business">Fotospiegel kaufen</Link>
+          <div className="flex items-center gap-4">
+            <Link href="/business" className="hidden md:block text-sm font-medium text-gray-600 hover:text-primary transition-colors">
+              Für Gewerbekunden
+            </Link>
+            <Button className="bg-primary text-white hover:bg-primary/90 text-xs md:text-sm h-9 px-4 rounded-full font-semibold shadow-lg shadow-primary/20" asChild>
+              <a href="#pricing">Angebot ansehen</a>
             </Button>
           </div>
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center pt-20">
-        <div className="absolute inset-0 z-0">
-          <img 
-            src="/images/hero-mirror-event.jpg" 
-            alt="Magic Mirror Event" 
-            className="w-full h-full object-cover opacity-40"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/50 to-background" />
-        </div>
+      {/* Hero Section - Clean & Bright */}
+      <section className="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden bg-secondary/30">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="flex flex-col md:flex-row items-center gap-12 md:gap-20">
+            <div className="flex-1 text-center md:text-left z-10">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+              >
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-gray-200 text-primary mb-6 shadow-sm">
+                  <Star className="w-3 h-3 fill-current" />
+                  <span className="text-xs font-bold uppercase tracking-wider">Premium Fotospiegel Verleih</span>
+                </div>
+                
+                <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6 text-gray-900">
+                  Mach dein Event <br/>
+                  <span className="text-primary relative inline-block">
+                    unvergesslich.
+                    <svg className="absolute w-full h-3 -bottom-1 left-0 text-primary/20" viewBox="0 0 100 10" preserveAspectRatio="none">
+                      <path d="M0 5 Q 50 10 100 5" stroke="currentColor" strokeWidth="8" fill="none" />
+                    </svg>
+                  </span>
+                </h1>
+                
+                <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-xl mx-auto md:mx-0 leading-relaxed">
+                  Der Magic Mirror ist das Highlight für Hochzeiten, Geburtstage und Firmenfeiern. 
+                  Inklusive Druck-Flatrate, Requisiten und Auf- & Abbau.
+                </p>
+                
+                <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                  <Button size="lg" className="bg-primary text-white hover:bg-primary/90 text-base px-8 py-6 h-auto rounded-full shadow-xl shadow-primary/20 transition-transform hover:-translate-y-1" asChild>
+                    <a href="#pricing">
+                      Jetzt Termin prüfen
+                      <ArrowRight className="ml-2 w-5 h-5" />
+                    </a>
+                  </Button>
+                  <Button size="lg" variant="outline" className="bg-white border-gray-200 text-gray-700 hover:bg-gray-50 text-base px-8 py-6 h-auto rounded-full" asChild>
+                    <a href="#features">So funktioniert's</a>
+                  </Button>
+                </div>
 
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-4xl">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary mb-6">
-                <Sparkles className="w-4 h-4" />
-                <span className="text-sm font-medium uppercase tracking-wider">Premium Fotospiegel Verleih</span>
-              </div>
+                <div className="mt-10 flex items-center justify-center md:justify-start gap-4 text-sm text-gray-500">
+                  <div className="flex -space-x-2">
+                    {[1,2,3,4].map(i => (
+                      <div key={i} className="w-8 h-8 rounded-full bg-gray-200 border-2 border-white flex items-center justify-center text-xs font-bold text-gray-600">
+                        {String.fromCharCode(64+i)}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex flex-col items-start">
+                    <div className="flex text-yellow-400">
+                      {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 fill-current" />)}
+                    </div>
+                    <span>Über 50+ glückliche Events</span>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+
+            <div className="flex-1 relative w-full max-w-lg md:max-w-none">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="relative z-10"
+              >
+                <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl shadow-gray-200 aspect-[4/5] md:aspect-square">
+                  <img 
+                    src="/images/hero-mirror-event.jpg" 
+                    alt="Magic Mirror auf Hochzeit" 
+                    className="w-full h-full object-cover"
+                  />
+                  {/* Floating Badge */}
+                  <div className="absolute bottom-8 left-8 bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-lg max-w-[200px]">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                        <Printer className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <p className="font-bold text-gray-900 text-sm">Sofortdruck</p>
+                        <p className="text-xs text-gray-500">In Sekunden fertig</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
               
-              <h1 className="font-serif text-5xl md:text-7xl font-bold leading-tight mb-6">
-                Unvergessliche <br/>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-white to-primary animate-gradient bg-300%">
-                  Momente
-                </span> einfangen.
-              </h1>
-              
-              <p className="text-xl text-muted-foreground mb-10 max-w-2xl leading-relaxed">
-                Der Magic Mirror ist mehr als eine Fotobox – er ist das Highlight auf Ihrer Hochzeit, 
-                Geburtstagsparty oder Firmenfeier. Interaktiv, elegant und voller Spaß.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 text-lg px-8 py-6 h-auto" asChild>
-                  <a href="#pricing">
-                    Angebot ansehen
-                    <ArrowRight className="ml-2 w-5 h-5" />
-                  </a>
-                </Button>
-                <Button size="lg" variant="outline" className="border-white/20 hover:bg-white/5 text-lg px-8 py-6 h-auto" asChild>
-                  <a href="#features">Mehr erfahren</a>
-                </Button>
-              </div>
-            </motion.div>
+              {/* Decorative Elements */}
+              <div className="absolute -top-10 -right-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10" />
+              <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl -z-10" />
+            </div>
           </div>
         </div>
-
-        {/* Scroll Indicator */}
-        <motion.div 
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/30"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          <div className="w-6 h-10 border-2 border-current rounded-full flex justify-center p-1">
-            <div className="w-1 h-2 bg-current rounded-full" />
-          </div>
-        </motion.div>
       </section>
 
-      {/* Features Grid */}
-      <section id="features" className="py-24 bg-secondary/30">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">Warum der Magic Mirror?</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Vergessen Sie langweilige Fotoboxen. Unser Spiegel interagiert mit Ihren Gästen und sorgt für echte Lacher.
+      {/* Features / USP Section - Clean Grid */}
+      <section id="features" className="py-24 bg-white">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center mb-16 max-w-2xl mx-auto">
+            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4 text-gray-900">Warum Augenblick Events?</h2>
+            <p className="text-gray-600 text-lg">
+              Wir machen es dir einfach. Keine versteckten Kosten, kein Stress. Einfach feiern.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
             {[
               {
-                icon: <Camera className="w-8 h-8 text-primary" />,
-                title: "Kristallklare Qualität",
-                desc: "Professionelle DSLR-Kamera und Studio-Blitz sorgen für perfekte Ausleuchtung und gestochen scharfe Bilder."
+                icon: <Sparkles className="w-6 h-6" />,
+                title: "Premium Optik",
+                desc: "Unser Magic Mirror ist ein echter Hingucker. Eleganter Goldrahmen, roter Teppich und goldene Kordeln inklusive."
               },
               {
-                icon: <Printer className="w-8 h-8 text-primary" />,
-                title: "Sofortdruck in Sekunden",
-                desc: "Ihre Gäste halten die Erinnerung sofort in den Händen. Hochwertiger Thermosublimationsdruck in Laborqualität."
+                icon: <Printer className="w-6 h-6" />,
+                title: "Druck-Flatrate",
+                desc: "Druckt so viel ihr wollt! Keine Begrenzung der Ausdrucke. Jeder Gast bekommt sein Erinnerungsfoto sofort."
               },
               {
-                icon: <Share2 className="w-8 h-8 text-primary" />,
-                title: "Direkt aufs Handy",
-                desc: "Neben dem Ausdruck können Gäste ihre Fotos sofort per QR-Code auf ihr Smartphone laden und teilen."
+                icon: <Share2 className="w-6 h-6" />,
+                title: "Sofort aufs Handy",
+                desc: "Neben dem Ausdruck gibt es die Bilder sofort per QR-Code aufs Smartphone. Perfekt für Instagram & Co."
+              },
+              {
+                icon: <Zap className="w-6 h-6" />,
+                title: "Alles Inklusive",
+                desc: "Auf- und Abbau, Einweisung und technische Betreuung sind im Preis enthalten. Keine versteckten Kosten."
+              },
+              {
+                icon: <ImageIcon className="w-6 h-6" />,
+                title: "Requisiten Box",
+                desc: "Eine riesige Box voller lustiger Brillen, Hüte und Schilder sorgt für die witzigsten Schnappschüsse."
+              },
+              {
+                icon: <Heart className="w-6 h-6" />,
+                title: "Online Galerie",
+                desc: "Nach dem Event bekommst du alle Bilder (auch die nicht gedruckten) in einer passwortgeschützten Online-Galerie."
               }
             ].map((feature, i) => (
-              <div key={i} className="bg-card border border-white/5 p-8 rounded-2xl hover:border-primary/30 transition-colors group">
-                <div className="mb-6 p-4 bg-primary/10 rounded-2xl w-fit group-hover:bg-primary/20 transition-colors">
+              <div key={i} className="flex flex-col items-center text-center p-6 rounded-2xl hover:bg-gray-50 transition-colors">
+                <div className="w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 rotate-3 hover:rotate-6 transition-transform">
                   {feature.icon}
                 </div>
-                <h3 className="font-serif text-xl font-bold mb-3">{feature.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{feature.desc}</p>
+                <h3 className="font-serif text-xl font-bold mb-3 text-gray-900">{feature.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{feature.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Pricing Section */}
-      <section id="pricing" className="py-24 relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-1/2 h-full bg-primary/5 blur-[100px] rounded-full pointer-events-none" />
-        
-        <div className="container mx-auto px-6">
+      {/* Pricing Section - Modern Cards */}
+      <section id="pricing" className="py-24 bg-gray-50">
+        <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">Unsere Pakete</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Transparent und fair. Wählen Sie das passende Paket für Ihr Event.
+            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4 text-gray-900">Einfache Paketpreise</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Wähle das Paket, das zu deinem Event passt. Transparent und fair.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto items-start">
             {/* Digital Paket */}
-            <div className="bg-card border border-white/10 rounded-[2rem] p-8 flex flex-col relative overflow-hidden group hover:border-primary/50 transition-colors">
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-              <h3 className="font-serif text-2xl font-bold text-white mb-2">Digital Spiegel</h3>
-              <div className="text-4xl font-bold text-primary mb-6">249€</div>
-              <ul className="space-y-4 mb-8 flex-grow">
-                <li className="flex items-start gap-3 text-white/80">
-                  <Check className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  <span>Spiegel-Fotobooth</span>
+            <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 hover:shadow-xl transition-shadow relative">
+              <h3 className="font-serif text-2xl font-bold text-gray-900 mb-2">Digital</h3>
+              <div className="flex items-baseline gap-1 mb-6">
+                <span className="text-4xl font-bold text-primary">249€</span>
+                <span className="text-gray-400">/ Event</span>
+              </div>
+              <p className="text-sm text-gray-500 mb-8 pb-8 border-b border-gray-100">
+                Perfekt für kleine Partys und Digital Natives. Ohne Drucker.
+              </p>
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-start gap-3 text-gray-700">
+                  <Check className="w-5 h-5 text-primary shrink-0" />
+                  <span>Magic Mirror Fotobox</span>
                 </li>
-                <li className="flex items-start gap-3 text-white/80">
-                  <Check className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                <li className="flex items-start gap-3 text-gray-700">
+                  <Check className="w-5 h-5 text-primary shrink-0" />
                   <span>Unbegrenzte digitale Fotos</span>
                 </li>
-                <li className="flex items-start gap-3 text-white/80">
-                  <Check className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                <li className="flex items-start gap-3 text-gray-700">
+                  <Check className="w-5 h-5 text-primary shrink-0" />
                   <span>Online-Galerie & QR-Code</span>
                 </li>
-                <li className="flex items-start gap-3 text-white/80">
-                  <Check className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  <span>VIP Teppich & Pfosten</span>
-                </li>
-                <li className="flex items-start gap-3 text-white/60">
-                  <X className="w-5 h-5 shrink-0 mt-0.5" />
-                  <span>Kein Fotodruck</span>
+                <li className="flex items-start gap-3 text-gray-400 line-through decoration-gray-300">
+                  <X className="w-5 h-5 shrink-0" />
+                  <span>Kein Sofortdruck</span>
                 </li>
               </ul>
-              <Button className="w-full bg-white/10 hover:bg-white/20 text-white border-0" asChild>
-                <a href="#contact">Paket wählen</a>
+              <Button className="w-full bg-gray-900 text-white hover:bg-gray-800 rounded-xl h-12" asChild>
+                <a href="#contact">Anfragen</a>
               </Button>
             </div>
 
-            {/* Classic Paket */}
-            <div className="bg-card border border-primary/50 rounded-[2rem] p-8 flex flex-col relative overflow-hidden shadow-[0_0_50px_-12px_rgba(var(--primary),0.3)] transform md:-translate-y-4">
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-white to-primary" />
-              <div className="absolute top-4 right-4 bg-primary text-black text-xs font-bold px-3 py-1 rounded-full">BELIEBT</div>
-              <h3 className="font-serif text-2xl font-bold text-white mb-2">Classic Spiegel</h3>
-              <div className="text-4xl font-bold text-primary mb-6">349€</div>
-              <ul className="space-y-4 mb-8 flex-grow">
-                <li className="flex items-start gap-3 text-white/80">
-                  <Check className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  <span>Alles aus Digital +</span>
+            {/* Classic Paket - Highlighted */}
+            <div className="bg-white rounded-3xl p-8 shadow-2xl border-2 border-primary/10 relative transform md:-translate-y-4 z-10">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wide shadow-lg">
+                Am Beliebtesten
+              </div>
+              <h3 className="font-serif text-2xl font-bold text-gray-900 mb-2">Classic</h3>
+              <div className="flex items-baseline gap-1 mb-6">
+                <span className="text-4xl font-bold text-primary">349€</span>
+                <span className="text-gray-400">/ Event</span>
+              </div>
+              <p className="text-sm text-gray-500 mb-8 pb-8 border-b border-gray-100">
+                Der Klassiker für Hochzeiten. Mit Sofortdruck für das Gästebuch.
+              </p>
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-start gap-3 text-gray-700">
+                  <Check className="w-5 h-5 text-primary shrink-0" />
+                  <span className="font-bold">Alles aus Digital</span>
                 </li>
-                <li className="flex items-start gap-3 text-white/80">
-                  <Check className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  <span className="font-bold text-white">250 Fotoausdrucke</span>
+                <li className="flex items-start gap-3 text-gray-700">
+                  <Check className="w-5 h-5 text-primary shrink-0" />
+                  <span className="font-bold">250 Ausdrucke inklusive</span>
                 </li>
-                <li className="flex items-start gap-3 text-white/80">
-                  <Check className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  <span>Foto-Accessoires Box</span>
+                <li className="flex items-start gap-3 text-gray-700">
+                  <Check className="w-5 h-5 text-primary shrink-0" />
+                  <span>Requisiten-Box inklusive</span>
                 </li>
-                <li className="flex items-start gap-3 text-white/80">
-                  <Check className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  <span>Individuelles Layout</span>
+                <li className="flex items-start gap-3 text-gray-700">
+                  <Check className="w-5 h-5 text-primary shrink-0" />
+                  <span>Individuelles Druck-Layout</span>
                 </li>
               </ul>
-              <Button className="w-full bg-primary hover:bg-primary/90 text-black font-bold" asChild>
-                <a href="#contact">Paket wählen</a>
+              <Button className="w-full bg-primary text-white hover:bg-primary/90 rounded-xl h-12 shadow-lg shadow-primary/20" asChild>
+                <a href="#contact">Termin sichern</a>
               </Button>
             </div>
 
             {/* Premium Paket */}
-            <div className="bg-card border border-white/10 rounded-[2rem] p-8 flex flex-col relative overflow-hidden group hover:border-primary/50 transition-colors">
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-              <h3 className="font-serif text-2xl font-bold text-white mb-2">Premium Spiegel</h3>
-              <div className="text-4xl font-bold text-primary mb-6">449€</div>
-              <ul className="space-y-4 mb-8 flex-grow">
-                <li className="flex items-start gap-3 text-white/80">
-                  <Check className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  <span>Alles aus Classic +</span>
+            <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 hover:shadow-xl transition-shadow relative">
+              <h3 className="font-serif text-2xl font-bold text-gray-900 mb-2">Premium</h3>
+              <div className="flex items-baseline gap-1 mb-6">
+                <span className="text-4xl font-bold text-primary">449€</span>
+                <span className="text-gray-400">/ Event</span>
+              </div>
+              <p className="text-sm text-gray-500 mb-8 pb-8 border-b border-gray-100">
+                Das Rundum-Sorglos-Paket für große Feiern. Drucken ohne Ende.
+              </p>
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-start gap-3 text-gray-700">
+                  <Check className="w-5 h-5 text-primary shrink-0" />
+                  <span className="font-bold">Alles aus Classic</span>
                 </li>
-                <li className="flex items-start gap-3 text-white/80">
-                  <Check className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  <span className="font-bold text-white">500 Fotoausdrucke</span>
+                <li className="flex items-start gap-3 text-gray-700">
+                  <Check className="w-5 h-5 text-primary shrink-0" />
+                  <span className="font-bold text-primary">Druck-Flatrate (Unbegrenzt)</span>
                 </li>
-                <li className="flex items-start gap-3 text-white/80">
-                  <Check className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  <span>Premium Requisiten</span>
+                <li className="flex items-start gap-3 text-gray-700">
+                  <Check className="w-5 h-5 text-primary shrink-0" />
+                  <span>VIP Teppich & Kordeln</span>
                 </li>
-                <li className="flex items-start gap-3 text-white/80">
-                  <Check className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  <span>Komplettes Branding</span>
+                <li className="flex items-start gap-3 text-gray-700">
+                  <Check className="w-5 h-5 text-primary shrink-0" />
+                  <span>USB-Stick mit allen Bildern</span>
                 </li>
               </ul>
-              <Button className="w-full bg-white/10 hover:bg-white/20 text-white border-0" asChild>
-                <a href="#contact">Paket wählen</a>
+              <Button className="w-full bg-gray-900 text-white hover:bg-gray-800 rounded-xl h-12" asChild>
+                <a href="#contact">Anfragen</a>
               </Button>
             </div>
-          </div>
-
-          <div className="mt-12 text-center text-white/60 text-sm">
-            <p>Alle Preise inkl. Auf- und Abbau. Lieferung im Umkreis nach Absprache.</p>
-            <p>Firmen- und Partnerpakete auf Anfrage.</p>
           </div>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section id="contact" className="py-24 bg-background">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto bg-card border border-white/5 rounded-[2rem] overflow-hidden shadow-2xl">
-            <div className="grid grid-cols-1 md:grid-cols-2">
-              <div className="p-10 md:p-12 bg-primary/5">
-                <h2 className="font-serif text-3xl font-bold mb-6">Termin anfragen</h2>
-                <p className="text-muted-foreground mb-8">
-                  Planen Sie Ihr Event mit uns. Wir antworten in der Regel innerhalb von 24 Stunden.
-                </p>
-                
-                <div className="space-y-6">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
-                      <Phone className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-muted-foreground uppercase tracking-wider">Telefon / WhatsApp</p>
-                      <p className="font-medium">0176 64099301</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
-                      <Mail className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-muted-foreground uppercase tracking-wider">E-Mail</p>
-                      <p className="font-medium">info@augenblick-events.de</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
-                      <MapPin className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-muted-foreground uppercase tracking-wider">Standort</p>
-                      <p className="font-medium">67574 Osthofen (bei Worms)</p>
-                    </div>
-                  </div>
+      {/* Contact Section - Simple & Clean */}
+      <section id="contact" className="py-24 bg-white">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="max-w-4xl mx-auto bg-secondary/30 rounded-[2.5rem] p-8 md:p-12 overflow-hidden relative">
+            {/* Decorative blobs */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+
+            <div className="relative z-10 text-center mb-12">
+              <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4 text-gray-900">Ist dein Termin noch frei?</h2>
+              <p className="text-gray-600">
+                Sende uns eine unverbindliche Anfrage. Wir antworten meist innerhalb von 24 Stunden.
+              </p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="relative z-10 max-w-xl mx-auto space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label htmlFor="name" className="text-sm font-medium text-gray-700">Dein Name</label>
+                  <Input 
+                    id="name"
+                    placeholder="Max Mustermann" 
+                    className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
+                    value={formState.name}
+                    onChange={(e) => setFormState({...formState, name: e.target.value})}
+                    required
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label htmlFor="date" className="text-sm font-medium text-gray-700">Datum des Events</label>
+                  <Input 
+                    id="date"
+                    type="date" 
+                    className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
+                    value={formState.date}
+                    onChange={(e) => setFormState({...formState, date: e.target.value})}
+                    required
+                  />
                 </div>
               </div>
               
-              <div className="p-10 md:p-12 bg-background">
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div>
-                    <label className="text-sm font-medium mb-2 block">Name</label>
-                    <Input 
-                      placeholder="Ihr Name" 
-                      className="bg-secondary/50 border-white/10 focus:border-primary/50"
-                      value={formState.name}
-                      onChange={(e) => setFormState({...formState, name: e.target.value})}
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium mb-2 block">E-Mail</label>
-                    <Input 
-                      type="email" 
-                      placeholder="ihre@email.de" 
-                      className="bg-secondary/50 border-white/10 focus:border-primary/50"
-                      value={formState.email}
-                      onChange={(e) => setFormState({...formState, email: e.target.value})}
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium mb-2 block">Datum des Events</label>
-                    <div className="relative">
-                      <Input 
-                        type="date" 
-                        className="bg-secondary/50 border-white/10 focus:border-primary/50 pl-10"
-                        value={formState.date}
-                        onChange={(e) => setFormState({...formState, date: e.target.value})}
-                        required
-                      />
-                      <Calendar className="w-4 h-4 absolute left-3 top-3 text-muted-foreground" />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium mb-2 block">Nachricht</label>
-                    <Textarea 
-                      placeholder="Art des Events, Location..." 
-                      className="bg-secondary/50 border-white/10 focus:border-primary/50 min-h-[100px]"
-                      value={formState.message}
-                      onChange={(e) => setFormState({...formState, message: e.target.value})}
-                      required
-                    />
-                  </div>
-                  <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-bold py-6">
-                    Anfrage senden
-                  </Button>
-                </form>
+              <div className="space-y-2">
+                <label htmlFor="email" className="text-sm font-medium text-gray-700">Deine E-Mail</label>
+                <Input 
+                  id="email"
+                  type="email" 
+                  placeholder="max@beispiel.de" 
+                  className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
+                  value={formState.email}
+                  onChange={(e) => setFormState({...formState, email: e.target.value})}
+                  required
+                />
               </div>
-            </div>
+
+              <div className="space-y-2">
+                <label htmlFor="message" className="text-sm font-medium text-gray-700">Deine Nachricht (Optional)</label>
+                <Textarea 
+                  id="message"
+                  placeholder="Erzähl uns kurz von deinem Event..." 
+                  className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 min-h-[120px] rounded-xl resize-none"
+                  value={formState.message}
+                  onChange={(e) => setFormState({...formState, message: e.target.value})}
+                />
+              </div>
+
+              <Button type="submit" size="lg" className="w-full bg-primary text-white hover:bg-primary/90 h-14 text-lg rounded-xl shadow-lg shadow-primary/20">
+                Verfügbarkeit prüfen
+              </Button>
+            </form>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="py-12 border-t border-white/5 bg-background text-center md:text-left">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <div className="flex items-center gap-2">
-              <img src="/images/logo.png" alt="Logo" className="h-8 w-auto invert brightness-0 opacity-50" />
-              <span className="font-serif font-bold text-muted-foreground">AUGENBLICK events</span>
+      <footer className="bg-gray-900 text-white py-12 border-t border-gray-800">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div className="col-span-1 md:col-span-2">
+              <img src="/images/logo-cropped.png" alt="Augenblick Events" className="h-8 w-auto mb-6 filter brightness-0 invert" />
+              <p className="text-gray-400 max-w-sm leading-relaxed">
+                Wir machen dein Event unvergesslich. Premium Fotospiegel Verleih für Hochzeiten und Events in deiner Region.
+              </p>
             </div>
-            <div className="flex gap-6 text-sm text-muted-foreground/60">
-              <Link href="/business" className="hover:text-primary transition-colors">B2B / Verkauf</Link>
-              <span>&copy; {new Date().getFullYear()} Augenblick Events</span>
+            <div>
+              <h4 className="font-bold mb-6 text-lg">Rechtliches</h4>
+              <ul className="space-y-4 text-gray-400">
+                <li><a href="#" className="hover:text-white transition-colors">Impressum</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Datenschutz</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">AGB</a></li>
+              </ul>
             </div>
+            <div>
+              <h4 className="font-bold mb-6 text-lg">Kontakt</h4>
+              <ul className="space-y-4 text-gray-400">
+                <li className="flex items-center gap-3">
+                  <Mail className="w-5 h-5 text-primary" />
+                  <a href="mailto:info@augenblick-events.de" className="hover:text-white transition-colors">info@augenblick-events.de</a>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Phone className="w-5 h-5 text-primary" />
+                  <a href="tel:+49123456789" className="hover:text-white transition-colors">+49 123 456 789</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div className="pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+            &copy; {new Date().getFullYear()} Augenblick Events. Alle Rechte vorbehalten.
           </div>
         </div>
       </footer>
