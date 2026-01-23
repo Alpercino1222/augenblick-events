@@ -23,7 +23,7 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6 py-3 flex justify-between items-center">
           <div className="flex items-center">
             {/* Logo - using dark version or filter for light bg if needed, assuming current logo works on light or needs filter */}
-            <img src="/images/logo-cropped.png" alt="Augenblick Events" className="h-8 md:h-10 w-auto filter invert brightness-0" /> 
+            <img src="/images/logo-cropped.png" alt="Augenblick Events" className="h-8 md:h-10 w-auto filter brightness-0" /> 
           </div>
           <div className="flex items-center gap-4">
             <Link href="/business" className="hidden md:block text-sm font-medium text-gray-600 hover:text-primary transition-colors">
