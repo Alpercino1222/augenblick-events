@@ -25,12 +25,18 @@ export default function Home() {
             {/* Logo - using dark version or filter for light bg if needed, assuming current logo works on light or needs filter */}
             <img src="/images/logo-cropped.png" alt="Augenblick Events" className="h-8 md:h-10 w-auto filter brightness-0" /> 
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 md:gap-4">
+            {/* Desktop Link */}
             <Link href="/business" className="hidden md:block text-sm font-medium text-gray-600 hover:text-primary transition-colors">
               Für Gewerbekunden
             </Link>
+            {/* Mobile Link (Icon + Text) */}
+            <Link href="/business" className="md:hidden flex items-center gap-1 text-xs font-medium text-gray-600 hover:text-primary transition-colors bg-gray-100 px-3 py-2 rounded-full">
+              <span className="uppercase tracking-wide">B2B / Kauf</span>
+            </Link>
+            
             <Button className="bg-primary text-white hover:bg-primary/90 text-xs md:text-sm h-9 px-4 rounded-full font-semibold shadow-lg shadow-primary/20" asChild>
-              <a href="#pricing">Angebot ansehen</a>
+              <a href="#pricing">Angebot</a>
             </Button>
           </div>
         </div>
