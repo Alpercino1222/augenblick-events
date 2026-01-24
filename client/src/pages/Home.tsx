@@ -59,19 +59,17 @@ export default function Home() {
                   <span className="text-xs font-bold uppercase tracking-wider">Premium Fotospiegel Verleih</span>
                 </div>
                 
-                <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6 text-gray-900">
-                  Mach dein Event <br/>
-                  <span className="text-primary relative inline-block">
-                    unvergesslich.
-                    <svg className="absolute w-full h-3 -bottom-1 left-0 text-primary/20" viewBox="0 0 100 10" preserveAspectRatio="none">
-                      <path d="M0 5 Q 50 10 100 5" stroke="currentColor" strokeWidth="8" fill="none" />
-                    </svg>
+                <h1 className="font-serif text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                  Fotospiegel & Fotobox mieten für <span className="text-primary">Hochzeiten, Partys und Events</span>
+                  <br />
+                  <span className="text-2xl md:text-4xl text-gray-600 font-normal mt-2 block">
+                    im Raum Alzey, Worms und Osthofen
                   </span>
                 </h1>
                 
                 <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-xl mx-auto md:mx-0 leading-relaxed">
-                  Unsere Premium <strong>Fotobox (Magic Mirror)</strong> ist das Highlight zum Mieten & Leihen für Hochzeiten, Geburtstage und Firmenfeiern in <strong>Osthofen, Worms, Alzey und Umgebung</strong>. 
-                  Inklusive Sofortdruck, Requisiten und Auf- & Abbau.
+                  Du möchtest einen modernen Fotospiegel oder eine Fotobox für dein Event mieten?
+                  Mit <strong>Augenblick Events</strong> wird jede Feier zu einem echten Highlight. Unser hochwertiger <strong>Magic Mirror Fotospiegel</strong> sorgt für Spaß, hochwertige Erinnerungsfotos und sofortige Ausdrucke – perfekt für Hochzeiten, Geburtstage, Firmenfeiern und private Events im Raum <strong>Alzey, Worms, Osthofen und Umgebung</strong>.
                 </p>
                 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
