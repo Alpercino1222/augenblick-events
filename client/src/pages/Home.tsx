@@ -85,18 +85,12 @@ export default function Home() {
                 </div>
 
                 <div className="mt-10 flex items-center justify-center md:justify-start gap-4 text-sm text-gray-500">
-                  <div className="flex -space-x-2">
-                    {[1,2,3,4].map(i => (
-                      <div key={i} className="w-8 h-8 rounded-full bg-gray-200 border-2 border-white flex items-center justify-center text-xs font-bold text-gray-600">
-                        {String.fromCharCode(64+i)}
-                      </div>
-                    ))}
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                    <Calendar className="w-6 h-6" />
                   </div>
                   <div className="flex flex-col items-start">
-                    <div className="flex text-yellow-400">
-                      {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 fill-current" />)}
-                    </div>
-                    <span>Über 50+ glückliche Events</span>
+                    <span className="font-bold text-gray-900">Jetzt Termine für 2026 sichern</span>
+                    <span className="text-xs text-gray-500">Beliebte Daten sind schnell weg!</span>
                   </div>
                 </div>
               </motion.div>
