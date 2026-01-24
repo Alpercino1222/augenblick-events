@@ -127,17 +127,24 @@ export default function Business() {
           {/* Magic Mirror Stand Details - Stacked Layout */}
           <div className="max-w-4xl mx-auto space-y-16">
             
-            {/* Front View */}
-            <div className="bg-white rounded-3xl p-4 md:p-8 shadow-xl border border-gray-100">
-              <div className="text-center mb-6">
+            {/* Front View with Details */}
+            <div className="bg-white rounded-3xl p-2 md:p-8 shadow-xl border border-gray-100 overflow-hidden">
+              <div className="text-center mb-6 px-4">
                 <h3 className="font-serif text-2xl md:text-3xl font-bold text-gray-900">Elegantes Design</h3>
                 <p className="text-gray-500 mt-2">Der Blickfang auf jedem Event</p>
               </div>
-              <img 
-                src="/images/magic-mirror-stand-front.png" 
-                alt="Magic Mirror Stand Vorderseite" 
-                className="w-full h-auto rounded-xl"
-              />
+              <div className="relative w-full overflow-x-auto md:overflow-visible">
+                <div className="min-w-[600px] md:min-w-0">
+                  <img 
+                    src="/images/magic-mirror-front-details-final.webp" 
+                    alt="Magic Mirror Stand Vorderseite Details" 
+                    className="w-full h-auto rounded-xl"
+                  />
+                </div>
+              </div>
+              <p className="text-center text-sm text-gray-400 mt-4 md:hidden">
+                ← Wischen für Details →
+              </p>
             </div>
 
             {/* Back View with Details */}
