@@ -202,8 +202,70 @@ export default function Home() {
         </div>
       </section>
 
+      {/* How it works Section */}
+      <section id="how-it-works" className="py-24 bg-white overflow-hidden">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent rounded-[2.5rem] transform rotate-3 scale-105" />
+              <img 
+                src="/images/how-it-works-red-carpet.png" 
+                alt="Fotospiegel mit rotem Teppich" 
+                className="relative rounded-[2.5rem] shadow-2xl w-full max-w-md mx-auto transform -rotate-3 hover:rotate-0 transition-transform duration-500"
+              />
+            </div>
+            <div>
+              <h2 className="font-serif text-3xl md:text-4xl font-bold mb-6 text-gray-900">
+                In 3 Schritten zum <span className="text-primary">perfekten Foto</span>
+              </h2>
+              <p className="text-gray-600 text-lg mb-12">
+                Unsere Fotobox ist kinderleicht zu bedienen. Deine Gäste werden es lieben – versprochen!
+              </p>
+              
+              <div className="space-y-12">
+                <div className="flex gap-6">
+                  <div className="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xl shrink-0 shadow-lg shadow-primary/30">
+                    1
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-xl text-gray-900 mb-2">Touchscreen berühren</h3>
+                    <p className="text-gray-600">
+                      Ein Fingertipp auf den Spiegel genügt. Bunte Animationen führen deine Gäste durch den Prozess.
+                    </p>
+                  </div>
+                </div>
+                
+                <div className="flex gap-6">
+                  <div className="w-12 h-12 rounded-full bg-white border-2 border-primary text-primary flex items-center justify-center font-bold text-xl shrink-0">
+                    2
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-xl text-gray-900 mb-2">Posen & Lachen</h3>
+                    <p className="text-gray-600">
+                      Schnapp dir eine Requisite und wirf dich in Pose. Der Spiegel macht mehrere Fotos hintereinander.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex gap-6">
+                  <div className="w-12 h-12 rounded-full bg-white border-2 border-primary text-primary flex items-center justify-center font-bold text-xl shrink-0">
+                    3
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-xl text-gray-900 mb-2">Sofortdruck entnehmen</h3>
+                    <p className="text-gray-600">
+                      In wenigen Sekunden hältst du dein Erinnerungsfoto in Laborqualität in den Händen.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Features / USP Section - Clean Grid */}
-      <section id="features" className="py-24 bg-white">
+      <section id="features" className="py-24 bg-gray-50">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-16 max-w-2xl mx-auto">
             <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4 text-gray-900">Warum Augenblick Events?</h2>
