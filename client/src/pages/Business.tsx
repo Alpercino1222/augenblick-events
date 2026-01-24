@@ -321,35 +321,36 @@ export default function Business() {
               </div>
               
               <div className="p-10 md:p-12 bg-white">
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form action="https://formsubmit.co/info@augenblick-events.de" method="POST" className="space-y-4">
+                  <input type="hidden" name="_subject" value="Neue B2B Anfrage über Webseite (Business)" />
+                  <input type="hidden" name="_captcha" value="false" />
+                  <input type="hidden" name="_next" value="https://augenblick-events.de/danke" />
+                  <input type="hidden" name="_template" value="table" />
                   <div>
                     <label className="text-sm font-medium mb-2 block text-gray-700">Firma / Name</label>
                     <Input 
+                      name="name"
                       placeholder="Ihr Name" 
                       className="bg-gray-50 border-gray-200 focus:border-primary focus:ring-primary"
-                      value={formState.name}
-                      onChange={(e) => setFormState({...formState, name: e.target.value})}
                       required
                     />
                   </div>
                   <div>
                     <label className="text-sm font-medium mb-2 block text-gray-700">E-Mail</label>
                     <Input 
+                      name="email"
                       type="email" 
                       placeholder="ihre@email.de" 
                       className="bg-gray-50 border-gray-200 focus:border-primary focus:ring-primary"
-                      value={formState.email}
-                      onChange={(e) => setFormState({...formState, email: e.target.value})}
                       required
                     />
                   </div>
                   <div>
                     <label className="text-sm font-medium mb-2 block text-gray-700">Nachricht</label>
                     <Textarea 
+                      name="message"
                       placeholder="Ich interessiere mich für den Fotospiegel..." 
                       className="bg-gray-50 border-gray-200 focus:border-primary focus:ring-primary min-h-[120px]"
-                      value={formState.message}
-                      onChange={(e) => setFormState({...formState, message: e.target.value})}
                       required
                     />
                   </div>

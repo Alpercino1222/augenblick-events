@@ -465,53 +465,52 @@ export default function Home() {
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="relative z-10 max-w-xl mx-auto space-y-6">
+            <form action="https://formsubmit.co/info@augenblick-events.de" method="POST" className="relative z-10 max-w-xl mx-auto space-y-6">
+              <input type="hidden" name="_subject" value="Neue Anfrage über Webseite (Home)" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_next" value="https://augenblick-events.de/danke" />
+              <input type="hidden" name="_template" value="table" />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label htmlFor="name" className="text-sm font-medium text-gray-700">Dein Name</label>
                   <Input 
                     id="name"
+                    name="name"
                     placeholder="Max Mustermann" 
                     className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
-                    value={formState.name}
-                    onChange={(e) => setFormState({...formState, name: e.target.value})}
                     required
                   />
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="date" className="text-sm font-medium text-gray-700">Datum des Events</label>
-                  <Input 
+                 <Input 
                     id="date"
-                    type="date" 
+                    name="date"
+                    type="date"
                     className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
-                    value={formState.date}
-                    onChange={(e) => setFormState({...formState, date: e.target.value})}
-                    required
                   />
                 </div>
               </div>
               
               <div className="space-y-2">
                 <label htmlFor="email" className="text-sm font-medium text-gray-700">Deine E-Mail</label>
-                <Input 
-                  id="email"
-                  type="email" 
-                  placeholder="max@beispiel.de" 
-                  className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
-                  value={formState.email}
-                  onChange={(e) => setFormState({...formState, email: e.target.value})}
-                  required
-                />
+<Input 
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="max@beispiel.de" 
+                    className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
+                    required
+                  />
               </div>
 
               <div className="space-y-2">
                 <label htmlFor="message" className="text-sm font-medium text-gray-700">Deine Nachricht (Optional)</label>
                 <Textarea 
                   id="message"
+                  name="message"
                   placeholder="Erzähl uns kurz von deinem Event..." 
                   className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 min-h-[120px] rounded-xl resize-none"
-                  value={formState.message}
-                  onChange={(e) => setFormState({...formState, message: e.target.value})}
                 />
               </div>
 
