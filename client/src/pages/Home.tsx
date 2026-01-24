@@ -107,7 +107,7 @@ export default function Home() {
               >
                 <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl shadow-gray-200 aspect-[4/5] md:aspect-square">
                   <img 
-                    src="/images/hero-mirror-new.jpg" 
+                    src="/images/hero-mirror.png" 
                     alt="Magic Mirror auf Hochzeit" 
                     className="w-full h-full object-cover"
                   />
@@ -129,6 +129,74 @@ export default function Home() {
               {/* Decorative Elements */}
               <div className="absolute -top-10 -right-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10" />
               <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl -z-10" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section className="py-24 bg-gray-50">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div className="order-2 md:order-1">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-4 mt-8">
+                  <img 
+                    src="/images/gallery-white-flowers.jpg" 
+                    alt="Gäste vor Blumenwand" 
+                    className="rounded-2xl shadow-lg w-full h-64 object-cover hover:scale-[1.02] transition-transform duration-300"
+                  />
+                  <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <Sparkles className="w-8 h-8 text-primary mb-3" />
+                    <h3 className="font-bold text-gray-900 mb-1">Top Qualität</h3>
+                    <p className="text-sm text-gray-500">Gestochen scharfe Bilder dank DSLR-Kamera.</p>
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10">
+                    <PartyPopper className="w-8 h-8 text-primary mb-3" />
+                    <h3 className="font-bold text-gray-900 mb-1">Spaß-Garantie</h3>
+                    <p className="text-sm text-gray-600">Lustige Requisiten sorgen für beste Stimmung.</p>
+                  </div>
+                  <img 
+                    src="/images/gallery-pink-flowers.jpg" 
+                    alt="Party Gäste mit Requisiten" 
+                    className="rounded-2xl shadow-lg w-full h-64 object-cover hover:scale-[1.02] transition-transform duration-300"
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="order-1 md:order-2">
+              <h2 className="font-serif text-3xl md:text-4xl font-bold mb-6 text-gray-900">
+                So sehen deine <span className="text-primary">Erinnerungen</span> aus
+              </h2>
+              <p className="text-gray-600 text-lg mb-8 leading-relaxed">
+                Egal ob Hochzeit, Geburtstag oder Firmenfeier – unsere Fotobox sorgt für strahlende Gesichter. 
+                Die Gäste können sich mit unseren hochwertigen Requisiten verkleiden und die Bilder sofort ausdrucken.
+              </p>
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-center gap-3 text-gray-700">
+                  <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600 shrink-0">
+                    <Check className="w-3.5 h-3.5" />
+                  </div>
+                  <span>Hochauflösende Bilder (DSLR-Qualität)</span>
+                </li>
+                <li className="flex items-center gap-3 text-gray-700">
+                  <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600 shrink-0">
+                    <Check className="w-3.5 h-3.5" />
+                  </div>
+                  <span>Große Auswahl an lustigen Requisiten</span>
+                </li>
+                <li className="flex items-center gap-3 text-gray-700">
+                  <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600 shrink-0">
+                    <Check className="w-3.5 h-3.5" />
+                  </div>
+                  <span>Individuelles Layout für deine Ausdrucke</span>
+                </li>
+              </ul>
+              <Button size="lg" className="bg-gray-900 text-white hover:bg-gray-800 rounded-full px-8" asChild>
+                <a href="#contact">Jetzt anfragen</a>
+              </Button>
             </div>
           </div>
         </div>
