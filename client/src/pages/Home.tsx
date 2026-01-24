@@ -68,7 +68,7 @@ export default function Home() {
                 </h1>
                 
                 <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-xl mx-auto md:mx-0 leading-relaxed">
-                  Der Magic Mirror ist das Highlight für Hochzeiten, Geburtstage und Firmenfeiern. 
+                  Der Magic Mirror ist das Highlight für Hochzeiten, Geburtstage und Firmenfeiern in <strong>Osthofen, Worms, Alzey und Umgebung</strong>. 
                   Inklusive Sofortdruck, Requisiten und Auf- & Abbau.
                 </p>
                 
@@ -144,7 +144,7 @@ export default function Home() {
           <div className="text-center mb-16 max-w-2xl mx-auto">
             <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4 text-gray-900">Warum Augenblick Events?</h2>
             <p className="text-gray-600 text-lg">
-              Wir machen es dir einfach. Keine versteckten Kosten, kein Stress. Einfach feiern.
+              Dein zuverlässiger Partner für Fotospiegel-Verleih in Rheinhessen. Wir machen es dir einfach. Keine versteckten Kosten, kein Stress.
             </p>
           </div>
 
