@@ -199,51 +199,13 @@ export default function Business() {
                 />
               </div>
 
-              {/* Back View with Overlays */}
-              <div className="relative bg-black rounded-3xl overflow-hidden shadow-xl border border-gray-800">
-                {/* Header Overlay to cover "PRODUCT DETAILS" */}
-                <div className="absolute top-0 left-0 w-full h-[15%] bg-black z-10 flex items-center justify-center border-b border-gray-800">
-                   <h3 className="text-3xl font-bold text-white tracking-widest uppercase">Produktdetails</h3>
-                </div>
-
+              {/* Back View with Generated Details */}
+              <div className="bg-white rounded-3xl p-4 shadow-xl border border-gray-100">
                 <img 
-                  src="/images/magic-mirror-stand-back.png" 
-                  alt="Magic Mirror Stand Rückseite Technik" 
-                  className="w-full h-auto opacity-90"
+                  src="/images/magic-mirror-details-final.webp" 
+                  alt="Magic Mirror Stand Rückseite Technik Details" 
+                  className="w-full h-auto rounded-2xl"
                 />
-
-                {/* Overlays for German Translations - Dark Mode Style */}
-                
-                {/* Camera Box */}
-                <div className="absolute top-[28%] right-[5%] bg-gray-900/90 px-3 py-1 rounded border border-gray-700 text-sm font-bold text-white shadow-lg backdrop-blur-sm">
-                  Kamera Gehäuse
-                </div>
-
-                {/* Cooling Fan */}
-                <div className="absolute top-[48%] right-[5%] bg-gray-900/90 px-3 py-1 rounded border border-gray-700 text-sm font-bold text-white shadow-lg backdrop-blur-sm">
-                  Lüfter
-                </div>
-
-                {/* Angle Adjustable */}
-                <div className="absolute top-[60%] right-[5%] bg-gray-900/90 px-3 py-1 rounded border border-gray-700 text-sm font-bold text-white shadow-lg backdrop-blur-sm">
-                  Neigung verstellbar
-                </div>
-
-                {/* PC Operate System */}
-                <div className="absolute top-[72%] right-[5%] bg-gray-900/90 px-3 py-1 rounded border border-gray-700 text-sm font-bold text-white shadow-lg backdrop-blur-sm">
-                  PC System
-                </div>
-
-                {/* Printer Holder */}
-                <div className="absolute bottom-[18%] right-[5%] bg-gray-900/90 px-3 py-1 rounded border border-gray-700 text-sm font-bold text-white shadow-lg backdrop-blur-sm">
-                  Druckerfach
-                </div>
-
-                {/* Universal Wheel */}
-                <div className="absolute bottom-[5%] right-[15%] bg-gray-900/90 px-3 py-1 rounded border border-gray-700 text-sm font-bold text-white shadow-lg backdrop-blur-sm">
-                  Rollen
-                </div>
-
               </div>
             </div>
           </div>
