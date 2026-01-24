@@ -19,9 +19,23 @@ const testimonials = [
   },
   {
     id: 3,
-    name: "Firma Müller GmbH",
-    role: "Weihnachtsfeier Alzey",
-    text: "Ein echtes Highlight für unsere Mitarbeiter. Der Service war erstklassig, Auf- und Abbau liefen reibungslos.",
+    name: "Praxis Dr. Weber",
+    role: "Praxisfeier in Alzey",
+    text: "Ein echtes Highlight für unser Team-Event. Der Service war erstklassig, Auf- und Abbau liefen reibungslos und pünktlich.",
+    rating: 5
+  },
+  {
+    id: 4,
+    name: "Lisa & Tom",
+    role: "Polterabend in Monsheim",
+    text: "Die Requisiten waren der Hammer! Wir haben Tränen gelacht. Alper ist super nett und hat uns alles perfekt erklärt.",
+    rating: 5
+  },
+  {
+    id: 5,
+    name: "Sabine K.",
+    role: "50. Geburtstag in Westhofen",
+    text: "Ich war erst skeptisch wegen der Technik, aber der Spiegel ist kinderleicht zu bedienen. Meine Gäste waren begeistert!",
     rating: 5
   }
 ];
