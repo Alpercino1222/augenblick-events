@@ -216,7 +216,7 @@ export default function Home() {
             </div>
             <div>
               <h2 className="font-serif text-3xl md:text-4xl font-bold mb-6 text-gray-900">
-                In 3 Schritten zum <span className="text-primary">perfekten Foto</span>
+                In 4 Schritten zum <span className="text-primary">perfekten Foto</span>
               </h2>
               <p className="text-gray-600 text-lg mb-12">
                 Unsere Fotobox ist kinderleicht zu bedienen. Deine Gäste werden es lieben – versprochen!
@@ -255,6 +255,18 @@ export default function Home() {
                     <h3 className="font-bold text-xl text-gray-900 mb-2">Sofortdruck entnehmen</h3>
                     <p className="text-gray-600">
                       In wenigen Sekunden hältst du dein Erinnerungsfoto in Laborqualität in den Händen.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex gap-6">
+                  <div className="w-12 h-12 rounded-full bg-white border-2 border-primary text-primary flex items-center justify-center font-bold text-xl shrink-0">
+                    4
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-xl text-gray-900 mb-2">Digital aufs Handy</h3>
+                    <p className="text-gray-600">
+                      Scanne einfach den QR-Code am Spiegel und speichere deine Bilder sofort digital auf deinem Smartphone.
                     </p>
                   </div>
                 </div>
