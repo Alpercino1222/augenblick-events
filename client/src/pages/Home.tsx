@@ -70,7 +70,7 @@ export default function Home() {
                 </h1>
                 
                 <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-xl mx-auto md:mx-0 leading-relaxed">
-                  Der Magic Mirror ist das Highlight für Hochzeiten, Geburtstage und Firmenfeiern in <strong>Osthofen, Worms, Alzey und Umgebung</strong>. 
+                  Unsere Premium <strong>Fotobox (Magic Mirror)</strong> ist das Highlight zum Mieten & Leihen für Hochzeiten, Geburtstage und Firmenfeiern in <strong>Osthofen, Worms, Alzey und Umgebung</strong>. 
                   Inklusive Sofortdruck, Requisiten und Auf- & Abbau.
                 </p>
                 
