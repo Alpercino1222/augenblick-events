@@ -189,21 +189,12 @@ export default function Business() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-              {/* Front View */}
-              <div className="bg-white rounded-3xl p-4 shadow-xl border border-gray-100">
-                <img 
-                  src="/images/magic-mirror-stand-front.png" 
-                  alt="Magic Mirror Stand Vorderseite" 
-                  className="w-full h-auto rounded-2xl"
-                />
-              </div>
-
-              {/* Back View with Generated Details */}
+            <div className="max-w-4xl mx-auto">
+              {/* Combined View with Generated Details */}
               <div className="bg-white rounded-3xl p-4 shadow-xl border border-gray-100">
                 <img 
                   src="/images/magic-mirror-details-final.webp" 
-                  alt="Magic Mirror Stand Rückseite Technik Details" 
+                  alt="Magic Mirror Stand Technik Details" 
                   className="w-full h-auto rounded-2xl"
                 />
               </div>
