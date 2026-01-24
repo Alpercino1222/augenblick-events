@@ -180,15 +180,71 @@ export default function Business() {
             </div>
           </div>
 
-          {/* Generated Image Alternative */}
-          <div className="mt-24 text-center">
-            <h3 className="text-2xl font-bold mb-8 text-gray-900">Alternative Ansicht</h3>
-            <div className="max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-xl border border-gray-100">
-              <img 
-                src="/images/generated-product-details-blue.png" 
-                alt="Magic Mirror Produktdetails (Blau)" 
-                className="w-full h-auto"
-              />
+          {/* Magic Mirror Stand Section */}
+          <div className="mt-32">
+            <div className="text-center mb-16">
+              <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6 text-gray-900">Magic Mirror Stand</h2>
+              <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+                Das elegante Standmodell für maximale Aufmerksamkeit.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+              {/* Front View */}
+              <div className="bg-white rounded-3xl p-4 shadow-xl border border-gray-100">
+                <img 
+                  src="/images/magic-mirror-stand-front.png" 
+                  alt="Magic Mirror Stand Vorderseite" 
+                  className="w-full h-auto rounded-2xl"
+                />
+              </div>
+
+              {/* Back View with Overlays */}
+              <div className="relative bg-black rounded-3xl overflow-hidden shadow-xl border border-gray-800">
+                {/* Header Overlay to cover "PRODUCT DETAILS" */}
+                <div className="absolute top-0 left-0 w-full h-[15%] bg-black z-10 flex items-center justify-center border-b border-gray-800">
+                   <h3 className="text-3xl font-bold text-white tracking-widest uppercase">Produktdetails</h3>
+                </div>
+
+                <img 
+                  src="/images/magic-mirror-stand-back.png" 
+                  alt="Magic Mirror Stand Rückseite Technik" 
+                  className="w-full h-auto opacity-90"
+                />
+
+                {/* Overlays for German Translations - Dark Mode Style */}
+                
+                {/* Camera Box */}
+                <div className="absolute top-[28%] right-[5%] bg-gray-900/90 px-3 py-1 rounded border border-gray-700 text-sm font-bold text-white shadow-lg backdrop-blur-sm">
+                  Kamera Gehäuse
+                </div>
+
+                {/* Cooling Fan */}
+                <div className="absolute top-[48%] right-[5%] bg-gray-900/90 px-3 py-1 rounded border border-gray-700 text-sm font-bold text-white shadow-lg backdrop-blur-sm">
+                  Lüfter
+                </div>
+
+                {/* Angle Adjustable */}
+                <div className="absolute top-[60%] right-[5%] bg-gray-900/90 px-3 py-1 rounded border border-gray-700 text-sm font-bold text-white shadow-lg backdrop-blur-sm">
+                  Neigung verstellbar
+                </div>
+
+                {/* PC Operate System */}
+                <div className="absolute top-[72%] right-[5%] bg-gray-900/90 px-3 py-1 rounded border border-gray-700 text-sm font-bold text-white shadow-lg backdrop-blur-sm">
+                  PC System
+                </div>
+
+                {/* Printer Holder */}
+                <div className="absolute bottom-[18%] right-[5%] bg-gray-900/90 px-3 py-1 rounded border border-gray-700 text-sm font-bold text-white shadow-lg backdrop-blur-sm">
+                  Druckerfach
+                </div>
+
+                {/* Universal Wheel */}
+                <div className="absolute bottom-[5%] right-[15%] bg-gray-900/90 px-3 py-1 rounded border border-gray-700 text-sm font-bold text-white shadow-lg backdrop-blur-sm">
+                  Rollen
+                </div>
+
+              </div>
             </div>
           </div>
         </div>
