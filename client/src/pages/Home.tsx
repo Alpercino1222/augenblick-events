@@ -391,7 +391,7 @@ export default function Home() {
               <ul className="space-y-4 text-gray-400">
                 <li><Link href="/impressum" className="hover:text-white transition-colors">Impressum</Link></li>
                 <li><Link href="/datenschutz" className="hover:text-white transition-colors">Datenschutz</Link></li>
-                <li><a href="#" className="hover:text-white transition-colors">AGB</a></li>
+                <li><Link href="/agb" className="hover:text-white transition-colors">AGB</Link></li>
               </ul>
             </div>
             <div>

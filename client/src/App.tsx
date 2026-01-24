@@ -8,6 +8,7 @@ import Home from "./pages/Home";
 import Business from "./pages/Business";
 import Impressum from "./pages/Impressum";
 import Datenschutz from "./pages/Datenschutz";
+import AGB from "./pages/AGB";
 
 
 function Router() {
@@ -17,6 +18,7 @@ function Router() {
       <Route path={"/business"} component={Business} />
       <Route path={"/impressum"} component={Impressum} />
       <Route path={"/datenschutz"} component={Datenschutz} />
+      <Route path={"/agb"} component={AGB} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
