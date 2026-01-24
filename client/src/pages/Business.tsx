@@ -114,7 +114,7 @@ export default function Business() {
         </div>
       </section>
 
-      {/* Interactive Product Diagram Section */}
+      {/* Technical Details Section */}
       <section className="py-24 bg-gray-50 overflow-hidden">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
@@ -124,80 +124,21 @@ export default function Business() {
             </p>
           </div>
 
-          <div className="relative max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
-            {/* Header Overlay to cover "PRODUCT DETAILS" */}
-            <div className="absolute top-0 left-0 w-full h-24 bg-white z-10 flex items-center justify-center border-b border-gray-100">
-               <h3 className="text-2xl font-bold text-primary tracking-widest uppercase">Produkt Details</h3>
-            </div>
-
-            <div className="relative">
-              <img 
-                src="/images/product-details-diagram.png" 
-                alt="Magic Mirror Technische Zeichnung" 
-                className="w-full h-auto"
-              />
-
-              {/* Overlays for German Translations - Positioned absolutely based on the image layout */}
-              
-              {/* Left Side Labels */}
-              <div className="absolute top-[23%] left-[2%] bg-white/95 px-3 py-1 rounded shadow-sm border border-gray-200 text-sm font-bold text-gray-800">
-                Kamera Box
+          {/* Magic Mirror Stand Details */}
+          <div className="max-w-5xl mx-auto">
+            <div className="bg-white rounded-3xl p-2 md:p-8 shadow-xl border border-gray-100 overflow-hidden">
+              <div className="relative w-full overflow-x-auto md:overflow-visible">
+                <div className="min-w-[600px] md:min-w-0">
+                  <img 
+                    src="/images/magic-mirror-details-final.webp" 
+                    alt="Magic Mirror Stand Technik Details" 
+                    className="w-full h-auto rounded-xl"
+                  />
+                </div>
               </div>
-              <div className="absolute top-[48%] left-[2%] bg-white/95 px-3 py-1 rounded shadow-sm border border-gray-200 text-sm font-bold text-gray-800">
-                LCD Touchscreen
-              </div>
-              <div className="absolute bottom-[22%] left-[5%] bg-white/95 px-3 py-1 rounded shadow-sm border border-gray-200 text-sm font-bold text-gray-800">
-                Stativ
-              </div>
-
-              {/* Center Labels */}
-              <div className="absolute top-[24%] left-[28%] bg-white/95 px-3 py-1 rounded shadow-sm border border-gray-200 text-sm font-bold text-gray-800">
-                LED Beleuchtung
-              </div>
-
-              {/* Right Side Labels */}
-              <div className="absolute top-[18%] right-[2%] max-w-[200px] bg-white/95 px-4 py-3 rounded-lg shadow-md border border-primary/20 text-sm">
-                <p className="font-bold text-primary mb-1">Drucker-Integration</p>
-                <p className="text-gray-600 text-xs leading-tight">
-                  Unterstützt Einbau im Gehäuse:<br/>
-                  CITIZEN CX-02 / DNP DS620
-                </p>
-              </div>
-
-              <div className="absolute top-[38%] right-[2%] bg-white/95 px-3 py-1 rounded shadow-sm border border-gray-200 text-sm font-bold text-gray-800">
-                Metall Gehäuse
-              </div>
-              <div className="absolute top-[47%] right-[2%] bg-white/95 px-3 py-1 rounded shadow-sm border border-gray-200 text-sm font-bold text-gray-800">
-                Lüfter
-              </div>
-              <div className="absolute top-[56%] right-[2%] bg-white/95 px-3 py-1 rounded shadow-sm border border-gray-200 text-sm font-bold text-gray-800">
-                Anschlüsse
-              </div>
-              <div className="absolute bottom-[22%] right-[15%] bg-white/95 px-3 py-1 rounded shadow-sm border border-gray-200 text-sm font-bold text-gray-800">
-                Stativ
-              </div>
-
-            </div>
-          </div>
-
-          {/* Magic Mirror Stand Section */}
-          <div className="mt-32">
-            <div className="text-center mb-16">
-              <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6 text-gray-900">Magic Mirror Stand</h2>
-              <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                Das elegante Standmodell für maximale Aufmerksamkeit.
+              <p className="text-center text-sm text-gray-400 mt-4 md:hidden">
+                ← Wischen für Details →
               </p>
-            </div>
-
-            <div className="max-w-4xl mx-auto">
-              {/* Combined View with Generated Details */}
-              <div className="bg-white rounded-3xl p-4 shadow-xl border border-gray-100">
-                <img 
-                  src="/images/magic-mirror-details-final.webp" 
-                  alt="Magic Mirror Stand Technik Details" 
-                  className="w-full h-auto rounded-2xl"
-                />
-              </div>
             </div>
           </div>
         </div>
