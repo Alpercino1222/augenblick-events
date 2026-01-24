@@ -133,18 +133,13 @@ export default function Business() {
                 <h3 className="font-serif text-2xl md:text-3xl font-bold text-gray-900">Elegantes Design</h3>
                 <p className="text-gray-500 mt-2">Der Blickfang auf jedem Event</p>
               </div>
-              <div className="relative w-full overflow-x-auto md:overflow-visible">
-                <div className="min-w-[600px] md:min-w-0">
-                  <img 
-                    src="/images/magic-mirror-front-details-final.webp" 
-                    alt="Magic Mirror Stand Vorderseite Details" 
-                    className="w-full h-auto rounded-xl"
-                  />
-                </div>
+              <div className="w-full">
+                <img 
+                  src="/images/magic-mirror-front-details-final.webp" 
+                  alt="Magic Mirror Stand Vorderseite Details" 
+                  className="w-full h-auto rounded-xl object-contain"
+                />
               </div>
-              <p className="text-center text-sm text-gray-400 mt-4 md:hidden">
-                ← Wischen für Details →
-              </p>
             </div>
 
             {/* Back View with Details */}
@@ -153,18 +148,13 @@ export default function Business() {
                 <h3 className="font-serif text-2xl md:text-3xl font-bold text-gray-900">Technische Ausstattung</h3>
                 <p className="text-gray-500 mt-2">Professionelle Komponenten im Detail</p>
               </div>
-              <div className="relative w-full overflow-x-auto md:overflow-visible">
-                <div className="min-w-[600px] md:min-w-0">
-                  <img 
-                    src="/images/magic-mirror-details-final.webp" 
-                    alt="Magic Mirror Stand Technik Details" 
-                    className="w-full h-auto rounded-xl"
-                  />
-                </div>
+              <div className="w-full">
+                <img 
+                  src="/images/magic-mirror-details-final.webp" 
+                  alt="Magic Mirror Stand Technik Details" 
+                  className="w-full h-auto rounded-xl object-contain"
+                />
               </div>
-              <p className="text-center text-sm text-gray-400 mt-4 md:hidden">
-                ← Wischen für Details →
-              </p>
             </div>
 
           </div>
