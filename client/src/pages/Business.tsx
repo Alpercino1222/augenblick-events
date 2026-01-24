@@ -179,6 +179,18 @@ export default function Business() {
 
             </div>
           </div>
+
+          {/* Generated Image Alternative */}
+          <div className="mt-24 text-center">
+            <h3 className="text-2xl font-bold mb-8 text-gray-900">Alternative Ansicht</h3>
+            <div className="max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-xl border border-gray-100">
+              <img 
+                src="/images/generated-product-details-blue.png" 
+                alt="Magic Mirror Produktdetails (Blau)" 
+                className="w-full h-auto"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
