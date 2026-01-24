@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Mail, MapPin, Phone, Star, Camera, Printer, Monitor, Box } from "lucide-react";
+import { ArrowRight, Check, Mail, MapPin, Phone, Star, Camera, Printer, Box } from "lucide-react";
 import { useState } from "react";
 
 export default function Business() {
@@ -110,6 +110,74 @@ export default function Business() {
               {/* Background Blob */}
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-tr from-primary/10 to-amber-100/20 rounded-full blur-3xl -z-10" />
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Product Diagram Section */}
+      <section className="py-24 bg-gray-50 overflow-hidden">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6 text-gray-900">Technische Details</h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Hochwertige Verarbeitung und durchdachte Komponenten für den professionellen Einsatz.
+            </p>
+          </div>
+
+          <div className="relative max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+            {/* Header Overlay to cover "PRODUCT DETAILS" */}
+            <div className="absolute top-0 left-0 w-full h-24 bg-white z-10 flex items-center justify-center border-b border-gray-100">
+               <h3 className="text-2xl font-bold text-primary tracking-widest uppercase">Produkt Details</h3>
+            </div>
+
+            <div className="relative">
+              <img 
+                src="/images/product-details-diagram.png" 
+                alt="Magic Mirror Technische Zeichnung" 
+                className="w-full h-auto"
+              />
+
+              {/* Overlays for German Translations - Positioned absolutely based on the image layout */}
+              
+              {/* Left Side Labels */}
+              <div className="absolute top-[23%] left-[2%] bg-white/95 px-3 py-1 rounded shadow-sm border border-gray-200 text-sm font-bold text-gray-800">
+                Kamera Box
+              </div>
+              <div className="absolute top-[48%] left-[2%] bg-white/95 px-3 py-1 rounded shadow-sm border border-gray-200 text-sm font-bold text-gray-800">
+                LCD Touchscreen
+              </div>
+              <div className="absolute bottom-[22%] left-[5%] bg-white/95 px-3 py-1 rounded shadow-sm border border-gray-200 text-sm font-bold text-gray-800">
+                Stativ
+              </div>
+
+              {/* Center Labels */}
+              <div className="absolute top-[24%] left-[28%] bg-white/95 px-3 py-1 rounded shadow-sm border border-gray-200 text-sm font-bold text-gray-800">
+                LED Beleuchtung
+              </div>
+
+              {/* Right Side Labels */}
+              <div className="absolute top-[18%] right-[2%] max-w-[200px] bg-white/95 px-4 py-3 rounded-lg shadow-md border border-primary/20 text-sm">
+                <p className="font-bold text-primary mb-1">Drucker-Integration</p>
+                <p className="text-gray-600 text-xs leading-tight">
+                  Unterstützt Einbau im Gehäuse:<br/>
+                  CITIZEN CX-02 / DNP DS620
+                </p>
+              </div>
+
+              <div className="absolute top-[38%] right-[2%] bg-white/95 px-3 py-1 rounded shadow-sm border border-gray-200 text-sm font-bold text-gray-800">
+                Metall Gehäuse
+              </div>
+              <div className="absolute top-[47%] right-[2%] bg-white/95 px-3 py-1 rounded shadow-sm border border-gray-200 text-sm font-bold text-gray-800">
+                Lüfter
+              </div>
+              <div className="absolute top-[56%] right-[2%] bg-white/95 px-3 py-1 rounded shadow-sm border border-gray-200 text-sm font-bold text-gray-800">
+                Anschlüsse
+              </div>
+              <div className="absolute bottom-[22%] right-[15%] bg-white/95 px-3 py-1 rounded shadow-sm border border-gray-200 text-sm font-bold text-gray-800">
+                Stativ
+              </div>
+
+            </div>
           </div>
         </div>
       </section>
