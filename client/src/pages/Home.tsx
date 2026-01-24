@@ -403,7 +403,7 @@ export default function Home() {
                 </li>
                 <li className="flex items-center gap-3">
                   <Phone className="w-5 h-5 text-primary" />
-                  <a href="tel:+49123456789" className="hover:text-white transition-colors">+49 123 456 789</a>
+                  <a href="tel:+4918664099301" className="hover:text-white transition-colors">0186 64099301</a>
                 </li>
               </ul>
             </div>

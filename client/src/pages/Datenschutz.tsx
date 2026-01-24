@@ -38,11 +38,11 @@ export default function Datenschutz() {
           <p>
             Die verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist:<br /><br />
             Augenblick Events<br />
-            [Dein Vor- und Nachname]<br />
-            [Deine Straße und Hausnummer]<br />
-            [PLZ und Ort]<br /><br />
-            Telefon: [Deine Telefonnummer]<br />
-            E-Mail: [Deine E-Mail-Adresse]
+            Alper Koc<br />
+            Friedrich-Ebert-Straße 135c<br />
+            67574 Osthofen<br /><br />
+            Telefon: 0186 64099301<br />
+            E-Mail: info@augenblick-events.de
           </p>
 
           <h2 className="text-xl font-bold mt-8 mb-4">4. Datenerfassung auf dieser Website</h2>

@@ -16,27 +16,27 @@ export default function Impressum() {
           <h2 className="text-xl font-bold mt-8 mb-4">Angaben gemäß § 5 TMG</h2>
           <p>
             Augenblick Events<br />
-            [Dein Vor- und Nachname]<br />
-            [Deine Straße und Hausnummer]<br />
-            [PLZ und Ort]
+            Alper Koc<br />
+            Friedrich-Ebert-Straße 135c<br />
+            67574 Osthofen
           </p>
 
           <h2 className="text-xl font-bold mt-8 mb-4">Kontakt</h2>
           <p>
-            Telefon: [Deine Telefonnummer]<br />
-            E-Mail: [Deine E-Mail-Adresse]
+            Telefon: 0186 64099301<br />
+            E-Mail: info@augenblick-events.de
           </p>
 
           <h2 className="text-xl font-bold mt-8 mb-4">Umsatzsteuer-ID</h2>
           <p>
-            Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />
-            [Deine USt-IdNr., falls vorhanden, sonst diesen Abschnitt löschen oder "Kleinunternehmerregelung..." einfügen]
+            Als Kleinunternehmer im Sinne von § 19 Abs. 1 UStG wird keine Umsatzsteuer berechnet.
           </p>
 
           <h2 className="text-xl font-bold mt-8 mb-4">Redaktionell verantwortlich</h2>
           <p>
-            [Dein Vor- und Nachname]<br />
-            [Deine Anschrift]
+            Alper Koc<br />
+            Friedrich-Ebert-Straße 135c<br />
+            67574 Osthofen
           </p>
 
           <h2 className="text-xl font-bold mt-8 mb-4">EU-Streitschlichtung</h2>
