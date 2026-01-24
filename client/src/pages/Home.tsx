@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import { ArrowRight, Calendar, Camera, Check, Heart, Mail, MapPin, PartyPopper, Phone, Sparkles, Star, X, Printer, Share2, Image as ImageIcon, Zap } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
+import Testimonials from "@/components/Testimonials";
+import CookieBanner from "@/components/CookieBanner";
 
 export default function Home() {
   const [formState, setFormState] = useState({ name: "", email: "", date: "", message: "" });
@@ -303,6 +305,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Testimonials Section */}
+      <Testimonials />
+
       {/* Contact Section - Simple & Clean */}
       <section id="contact" className="py-24 bg-white">
         <div className="container mx-auto px-4 md:px-6">
@@ -376,6 +381,8 @@ export default function Home() {
         </div>
       </section>
 
+      <CookieBanner />
+      
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-12 border-t border-gray-800">
         <div className="container mx-auto px-4 md:px-6">
