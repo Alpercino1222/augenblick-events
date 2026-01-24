@@ -276,8 +276,52 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Software Templates Section */}
+      <section className="py-24 bg-gray-50 overflow-hidden">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div className="order-2 lg:order-1">
+              <h2 className="font-serif text-3xl md:text-4xl font-bold mb-6 text-gray-900">
+                Individuelle <span className="text-primary">Fotovorlagen</span>
+              </h2>
+              <p className="text-gray-600 text-lg mb-8 leading-relaxed">
+                Deine Gäste können direkt am Spiegel ihr Lieblings-Design auswählen. Ob Hochzeit, Geburtstag oder Party – wir haben für jeden Anlass den passenden Rahmen.
+              </p>
+              
+              <ul className="space-y-4 mb-8">
+                {[
+                  "Stilvoll auswählen per Touchscreen",
+                  "Entspannt fotografieren mit Countdown",
+                  "Erinnerungen sofort in der Hand halten"
+                ].map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 text-gray-700">
+                    <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                      <Check className="w-4 h-4" />
+                    </div>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <Button className="bg-primary text-white hover:bg-primary/90 rounded-xl h-12 px-8" asChild>
+                <a href="#contact">Jetzt Design sichern</a>
+              </Button>
+            </div>
+            
+            <div className="order-1 lg:order-2 relative">
+              <div className="absolute inset-0 bg-gradient-to-bl from-primary/10 to-transparent rounded-[2.5rem] transform -rotate-3 scale-105" />
+              <img 
+                src="/images/fotovorlagen-templates.png" 
+                alt="Auswahl an Fotovorlagen auf dem Tablet" 
+                className="relative rounded-[2.5rem] shadow-2xl w-full transform rotate-3 hover:rotate-0 transition-transform duration-500"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Features / USP Section - Clean Grid */}
-      <section id="features" className="py-24 bg-gray-50">
+      <section id="features" className="py-24 bg-white">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-16 max-w-2xl mx-auto">
             <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4 text-gray-900">Warum Augenblick Events?</h2>
