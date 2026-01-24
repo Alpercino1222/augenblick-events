@@ -95,7 +95,7 @@ export default function Business() {
             >
               <div className="relative z-10">
                 <img 
-                  src="/images/mirror-red-carpet.png" 
+                  src="/images/how-it-works-red-carpet.png" 
                   alt="Magic Mirror Fotospiegel mit rotem Teppich" 
                   className="w-full max-w-md mx-auto drop-shadow-2xl"
                 />
@@ -152,6 +152,14 @@ export default function Business() {
                   </li>
                 ))}
               </ul>
+
+              <div className="mt-8 pt-6">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-4xl font-bold text-primary">3.000€</span>
+                  <span className="text-gray-500 font-medium">netto</span>
+                </div>
+                <p className="text-sm text-gray-400 mt-1">ohne Kamera & Drucker</p>
+              </div>
 
               <div className="mt-8 pt-8 border-t border-gray-200">
                 <p className="text-sm text-gray-500 mb-2">Vorteile:</p>
