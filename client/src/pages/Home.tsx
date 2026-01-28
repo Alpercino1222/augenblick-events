@@ -46,7 +46,7 @@ export default function Home() {
       </nav>
 
       {/* Hero Section - Clean & Bright */}
-      <section className="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden bg-secondary/30">
+      <section className="relative pt-32 pb-12 md:pt-40 md:pb-32 overflow-hidden bg-secondary/30">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col md:flex-row items-center gap-12 md:gap-20">
             {/* Image Column - First on Mobile, Second on Desktop */}
@@ -206,7 +206,7 @@ export default function Home() {
       </section>
 
       {/* How it works Section */}
-      <section id="how-it-works" className="py-24 bg-white overflow-hidden">
+      <section id="how-it-works" className="py-12 md:py-24 bg-white overflow-hidden">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="relative">
