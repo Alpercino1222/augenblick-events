@@ -66,11 +66,11 @@ export default function Home() {
                   <div className="absolute bottom-8 left-8 bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-lg max-w-[200px]">
                     <div className="flex items-center gap-3 mb-2">
                       <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                        <Printer className="w-5 h-5" />
+                        <Sparkles className="w-5 h-5" />
                       </div>
                       <div>
-                        <p className="font-bold text-gray-900 text-sm">Sofortdruck</p>
-                        <p className="text-xs text-gray-500">In Sekunden fertig</p>
+                        <p className="font-bold text-gray-900 text-sm">Premium Fotospiegel</p>
+                        <p className="text-xs text-gray-500">Für dein Event</p>
                       </div>
                     </div>
                   </div>
