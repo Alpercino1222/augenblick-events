@@ -7,6 +7,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 import Testimonials from "@/components/Testimonials";
 import CookieBanner from "@/components/CookieBanner";
+import { MapView } from "@/components/Map";
 
 export default function Home() {
   const [formState, setFormState] = useState({ name: "", email: "", date: "", message: "" });
@@ -499,13 +500,32 @@ export default function Home() {
       {/* Contact Section - Simple & Clean */}
       <section id="contact" className="py-24 bg-white">
         <div className="container mx-auto px-4 md:px-6">
+          {/* Map Section */}
+          <div className="mb-16">
+            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-8 text-gray-900 text-center">Besuche uns in Osthofen</h2>
+            <div className="rounded-[2.5rem] overflow-hidden shadow-xl">
+              <MapView
+                initialCenter={{ lat: 49.6447, lng: 8.3512 }}
+                initialZoom={15}
+              />
+            </div>
+            <div className="mt-8 bg-secondary/30 rounded-2xl p-6 text-center">
+              <p className="text-gray-600 text-lg">
+                <strong>Augenblick Events</strong><br />
+                Osthofen, Rheinhessen<br />
+                <a href="tel:+4917664099301" className="text-primary hover:underline">0176 64099301</a> • 
+                <a href="mailto:info@augenblick-events.de" className="text-primary hover:underline">info@augenblick-events.de</a>
+              </p>
+            </div>
+          </div>
+
           <div className="max-w-4xl mx-auto bg-secondary/30 rounded-[2.5rem] p-8 md:p-12 overflow-hidden relative">
             {/* Decorative blobs */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
 
             <div className="relative z-10 text-center mb-12">
-              <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4 text-gray-900">Ist dein Termin noch frei?</h2>
+              <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4 text-gray-900">Verfügbarkeit prüfen</h2>
               <p className="text-gray-600">
                 Sende uns eine unverbindliche Anfrage. Wir antworten meist innerhalb von 24 Stunden.
               </p>
