@@ -48,7 +48,42 @@ export default function Home() {
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden bg-secondary/30">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col md:flex-row items-center gap-12 md:gap-20">
-            <div className="flex-1 text-center md:text-left z-10">
+            {/* Image Column - First on Mobile, Second on Desktop */}
+            <div className="flex-1 relative w-full max-w-lg md:max-w-none md:order-2">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="relative z-10"
+              >
+                <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl shadow-gray-200 aspect-[4/5] md:aspect-square">
+                  <img 
+                    src="/images/hero-mirror.png" 
+                    alt="Magic Mirror auf Hochzeit" 
+                    className="w-full h-full object-cover"
+                  />
+                  {/* Floating Badge */}
+                  <div className="absolute bottom-8 left-8 bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-lg max-w-[200px]">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                        <Printer className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <p className="font-bold text-gray-900 text-sm">Sofortdruck</p>
+                        <p className="text-xs text-gray-500">In Sekunden fertig</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+              
+              {/* Decorative Elements */}
+              <div className="absolute -top-10 -right-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10" />
+              <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl -z-10" />
+            </div>
+
+            {/* Text Column - Second on Mobile, First on Desktop */}
+            <div className="flex-1 text-center md:text-left z-10 md:order-1">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -96,38 +131,7 @@ export default function Home() {
               </motion.div>
             </div>
 
-            <div className="flex-1 relative w-full max-w-lg md:max-w-none">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="relative z-10"
-              >
-                <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl shadow-gray-200 aspect-[4/5] md:aspect-square">
-                  <img 
-                    src="/images/hero-mirror.png" 
-                    alt="Magic Mirror auf Hochzeit" 
-                    className="w-full h-full object-cover"
-                  />
-                  {/* Floating Badge */}
-                  <div className="absolute bottom-8 left-8 bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-lg max-w-[200px]">
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                        <Printer className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <p className="font-bold text-gray-900 text-sm">Sofortdruck</p>
-                        <p className="text-xs text-gray-500">In Sekunden fertig</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-              
-              {/* Decorative Elements */}
-              <div className="absolute -top-10 -right-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10" />
-              <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl -z-10" />
-            </div>
+
           </div>
         </div>
       </section>
