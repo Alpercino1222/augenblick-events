@@ -4,19 +4,38 @@ import { Textarea } from "@/components/ui/textarea";
 import { motion } from "framer-motion";
 import { ArrowRight, Calendar, Camera, Check, Heart, Mail, MapPin, PartyPopper, Phone, Sparkles, Star, X, Printer, Share2, Image as ImageIcon, Zap } from "lucide-react";
 import { useState } from "react";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
+import { useLocation } from "wouter";
 import { Link } from "wouter";
 import Testimonials from "@/components/Testimonials";
 import CookieBanner from "@/components/CookieBanner";
 
 
 export default function Home() {
-  const [formState, setFormState] = useState({ name: "", email: "", date: "", message: "" });
+  const [, navigate] = useLocation();
+  const [formState, setFormState] = useState({ name: "", email: "", phone: "", date: "", message: "", package: "" });
+
+  const submitInquiry = trpc.inquiry.submit.useMutation({
+    onSuccess: () => {
+      navigate("/danke");
+    },
+    onError: () => {
+      toast.error("Fehler beim Senden. Bitte versuche es erneut.");
+    },
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formState);
-    alert("Danke für Ihre Anfrage! Wir melden uns in Kürze.");
-    setFormState({ name: "", email: "", date: "", message: "" });
+    submitInquiry.mutate({
+      contactName: formState.name,
+      contactEmail: formState.email,
+      contactPhone: formState.phone || undefined,
+      eventDate: formState.date || undefined,
+      message: formState.message || undefined,
+      packageSelected: formState.package || undefined,
+      source: "website",
+    });
   };
 
   return (
@@ -512,17 +531,14 @@ export default function Home() {
               </p>
             </div>
 
-            <form action="https://formsubmit.co/info@augenblick-events.de" method="POST" className="relative z-10 max-w-xl mx-auto space-y-6">
-              <input type="hidden" name="_subject" value="Neue Anfrage über Webseite (Home)" />
-              <input type="hidden" name="_captcha" value="false" />
-              <input type="hidden" name="_next" value="https://augenblick-events.de/danke" />
-              <input type="hidden" name="_template" value="table" />
+            <form onSubmit={handleSubmit} className="relative z-10 max-w-xl mx-auto space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label htmlFor="name" className="text-sm font-medium text-gray-700">Dein Name</label>
+                  <label htmlFor="name" className="text-sm font-medium text-gray-700">Dein Name *</label>
                   <Input 
                     id="name"
-                    name="name"
+                    value={formState.name}
+                    onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                     placeholder="Max Mustermann" 
                     className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
                     required
@@ -530,39 +546,54 @@ export default function Home() {
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="date" className="text-sm font-medium text-gray-700">Datum des Events</label>
-                 <Input 
+                  <Input 
                     id="date"
-                    name="date"
                     type="date"
+                    value={formState.date}
+                    onChange={(e) => setFormState({ ...formState, date: e.target.value })}
                     className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
                   />
                 </div>
               </div>
               
               <div className="space-y-2">
-                <label htmlFor="email" className="text-sm font-medium text-gray-700">Deine E-Mail</label>
-<Input 
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="max@beispiel.de" 
-                    className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
-                    required
-                  />
+                <label htmlFor="email" className="text-sm font-medium text-gray-700">Deine E-Mail *</label>
+                <Input 
+                  id="email"
+                  type="email"
+                  value={formState.email}
+                  onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                  placeholder="max@beispiel.de" 
+                  className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
+                  required
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label htmlFor="phone" className="text-sm font-medium text-gray-700">Telefon (Optional)</label>
+                <Input 
+                  id="phone"
+                  type="tel"
+                  value={formState.phone}
+                  onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
+                  placeholder="0176 12345678" 
+                  className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
+                />
               </div>
 
               <div className="space-y-2">
                 <label htmlFor="message" className="text-sm font-medium text-gray-700">Deine Nachricht (Optional)</label>
                 <Textarea 
                   id="message"
-                  name="message"
+                  value={formState.message}
+                  onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                   placeholder="Erzähl uns kurz von deinem Event..." 
                   className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 min-h-[120px] rounded-xl resize-none"
                 />
               </div>
 
-              <Button type="submit" size="lg" className="w-full bg-primary text-white hover:bg-primary/90 h-14 text-lg rounded-xl shadow-lg shadow-primary/20">
-                Verfügbarkeit prüfen
+              <Button type="submit" size="lg" disabled={submitInquiry.isPending} className="w-full bg-primary text-white hover:bg-primary/90 h-14 text-lg rounded-xl shadow-lg shadow-primary/20">
+                {submitInquiry.isPending ? "Wird gesendet..." : "Verfügbarkeit prüfen"}
               </Button>
             </form>
           </div>

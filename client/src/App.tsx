@@ -11,9 +11,15 @@ import Impressum from "./pages/Impressum";
 import Datenschutz from "./pages/Datenschutz";
 import AGB from "./pages/AGB";
 import Danke from "./pages/Danke";
-
+import AdminLogin from "./pages/AdminLogin";
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminInquiries from "./pages/AdminInquiries";
+import AdminInquiryDetail from "./pages/AdminInquiryDetail";
+import AdminInvoices from "./pages/AdminInvoices";
+import AdminInvoiceForm from "./pages/AdminInvoiceForm";
 
 function Router() {
+  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
@@ -22,6 +28,14 @@ function Router() {
       <Route path={"/datenschutz"} component={Datenschutz} />
       <Route path={"/agb"} component={AGB} />
       <Route path={"/danke"} component={Danke} />
+      {/* Admin Routes */}
+      <Route path={"/admin/login"} component={AdminLogin} />
+      <Route path={"/admin"} component={AdminDashboard} />
+      <Route path={"/admin/anfragen"} component={AdminInquiries} />
+      <Route path={"/admin/anfragen/:id"} component={AdminInquiryDetail} />
+      <Route path={"/admin/rechnungen"} component={AdminInvoices} />
+      <Route path={"/admin/rechnungen/neu"} component={AdminInvoiceForm} />
+      <Route path={"/admin/rechnungen/:id"} component={AdminInvoiceForm} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

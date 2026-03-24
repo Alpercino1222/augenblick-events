@@ -1,0 +1,42 @@
+CREATE TABLE `inquiries` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`contactName` varchar(200) NOT NULL,
+	`contactEmail` varchar(320) NOT NULL,
+	`contactPhone` varchar(50),
+	`eventDate` varchar(50),
+	`eventType` varchar(100),
+	`eventLocation` varchar(200),
+	`packageSelected` varchar(50),
+	`message` text,
+	`status` enum('neu','in_bearbeitung','angebot_gesendet','abgelehnt','erledigt') NOT NULL DEFAULT 'neu',
+	`internalNotes` text,
+	`source` varchar(50) DEFAULT 'website',
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `inquiries_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `invoices` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`inquiryId` int,
+	`invoiceNumber` varchar(50) NOT NULL,
+	`clientName` varchar(200) NOT NULL,
+	`clientEmail` varchar(320),
+	`clientPhone` varchar(50),
+	`clientAddress` text,
+	`eventDate` varchar(50),
+	`eventDescription` varchar(200),
+	`items` text NOT NULL DEFAULT ('[]'),
+	`subtotal` decimal(10,2) DEFAULT '0.00',
+	`taxRate` decimal(5,2) DEFAULT '19.00',
+	`taxAmount` decimal(10,2) DEFAULT '0.00',
+	`total` decimal(10,2) DEFAULT '0.00',
+	`invoiceStatus` enum('draft','sent','paid','cancelled') NOT NULL DEFAULT 'draft',
+	`notes` text,
+	`issueDate` varchar(20),
+	`dueDate` varchar(20),
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `invoices_id` PRIMARY KEY(`id`),
+	CONSTRAINT `invoices_invoiceNumber_unique` UNIQUE(`invoiceNumber`)
+);
