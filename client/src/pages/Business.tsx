@@ -26,7 +26,7 @@ export default function Business() {
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">
           <div className="flex items-center gap-3">
             <a href="/" className="flex items-center gap-3">
-              <img src="/images/logo.png" alt="Augenblick Events Logo" className="h-10 w-auto" />
+              <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663234853310/VNEAZQM38qzAD6TzimHaYW/logo_7098cb3c.png" alt="Augenblick Events Logo" className="h-10 w-auto" />
               <span className="font-serif text-xl font-bold tracking-wide hidden sm:block text-gray-900">AUGENBLICK <span className="font-sans font-light text-sm ml-1 text-gray-500">events</span></span>
             </a>
           </div>

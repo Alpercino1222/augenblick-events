@@ -45,7 +45,7 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6 py-3 flex justify-between items-center">
           <div className="flex items-center">
             {/* Logo - using dark version or filter for light bg if needed, assuming current logo works on light or needs filter */}
-            <img src="/images/logo-cropped.png" alt="Augenblick Events" className="h-8 md:h-10 w-auto filter brightness-0" /> 
+            <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663234853310/VNEAZQM38qzAD6TzimHaYW/logo-cropped_165e020d.png" alt="Augenblick Events" className="h-8 md:h-10 w-auto filter brightness-0" /> 
           </div>
           <div className="flex items-center gap-2 md:gap-4">
             {/* Desktop Link */}
@@ -164,7 +164,7 @@ export default function Home() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-4 mt-8">
                   <img 
-                    src="/images/gallery-white-flowers.jpg" 
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663234853310/VNEAZQM38qzAD6TzimHaYW/gallery-white-flowers_43fcdf08.jpg" 
                     alt="Gäste vor Blumenwand" 
                     className="rounded-2xl shadow-lg w-full h-64 object-cover hover:scale-[1.02] transition-transform duration-300"
                   />
@@ -181,7 +181,7 @@ export default function Home() {
                     <p className="text-sm text-gray-600">Lustige Requisiten sorgen für beste Stimmung.</p>
                   </div>
                   <img 
-                    src="/images/gallery-pink-flowers.jpg" 
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663234853310/VNEAZQM38qzAD6TzimHaYW/gallery-pink-flowers_a6d5f2a3.jpg" 
                     alt="Party Gäste mit Requisiten" 
                     className="rounded-2xl shadow-lg w-full h-64 object-cover hover:scale-[1.02] transition-transform duration-300"
                   />
@@ -618,7 +618,7 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
             <div className="col-span-1 md:col-span-2">
-              <img src="/images/logo-cropped.png" alt="Augenblick Events" className="h-8 w-auto mb-6 filter brightness-0 invert" />
+              <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663234853310/VNEAZQM38qzAD6TzimHaYW/logo-cropped_165e020d.png" alt="Augenblick Events" className="h-8 w-auto mb-6 filter brightness-0 invert" />
               <p className="text-gray-400 max-w-sm leading-relaxed">
                 Wir machen dein Event unvergesslich. Premium Fotospiegel Verleih für Hochzeiten und Events in deiner Region.
               </p>
