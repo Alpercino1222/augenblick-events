@@ -95,7 +95,7 @@ export default function Business() {
             >
               <div className="relative z-10">
                 <img 
-                  src="/images/how-it-works-red-carpet.png" 
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663234853310/VNEAZQM38qzAD6TzimHaYW/how-it-works-red-carpet_ac0ea043.png" 
                   alt="Magic Mirror Fotospiegel mit rotem Teppich" 
                   className="w-full max-w-md mx-auto drop-shadow-2xl"
                 />
@@ -135,7 +135,7 @@ export default function Business() {
               </div>
               <div className="w-full">
                 <img 
-                  src="/images/magic-mirror-front-details-final.webp" 
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663234853310/VNEAZQM38qzAD6TzimHaYW/magic-mirror-front-details-final_9457f92d.webp" 
                   alt="Magic Mirror Stand Vorderseite Details" 
                   className="w-full h-auto rounded-xl object-contain"
                 />
@@ -150,7 +150,7 @@ export default function Business() {
               </div>
               <div className="w-full">
                 <img 
-                  src="/images/magic-mirror-details-final.webp" 
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663234853310/VNEAZQM38qzAD6TzimHaYW/magic-mirror-details-final_0473d25b.webp" 
                   alt="Magic Mirror Stand Technik Details" 
                   className="w-full h-auto rounded-xl object-contain"
                 />

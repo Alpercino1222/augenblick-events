@@ -59,7 +59,7 @@ export default function Home() {
               >
                 <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl shadow-gray-200 aspect-[4/5] md:aspect-square">
                   <img 
-                    src="/images/hero-mirror.png" 
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663234853310/VNEAZQM38qzAD6TzimHaYW/hero-mirror_9e7555c8.png" 
                     alt="Magic Mirror auf Hochzeit" 
                     className="w-full h-full object-cover"
                   />
@@ -212,7 +212,7 @@ export default function Home() {
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent rounded-[2.5rem] transform rotate-3 scale-105" />
               <img 
-                src="/images/how-it-works-red-carpet.png" 
+                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663234853310/VNEAZQM38qzAD6TzimHaYW/how-it-works-red-carpet_ac0ea043.png" 
                 alt="Fotospiegel mit rotem Teppich" 
                 className="relative rounded-[2.5rem] shadow-2xl w-full max-w-md mx-auto transform -rotate-3 hover:rotate-0 transition-transform duration-500"
               />
@@ -314,7 +314,7 @@ export default function Home() {
             <div className="order-1 lg:order-2 relative">
               <div className="absolute inset-0 bg-gradient-to-bl from-primary/10 to-transparent rounded-[2.5rem] transform -rotate-3 scale-105" />
               <img 
-                src="/images/fotovorlagen-templates.png" 
+                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663234853310/VNEAZQM38qzAD6TzimHaYW/fotovorlagen-templates_449db433.png" 
                 alt="Auswahl an Fotovorlagen auf dem Tablet" 
                 className="relative rounded-[2.5rem] shadow-2xl w-full transform rotate-3 hover:rotate-0 transition-transform duration-500"
               />
