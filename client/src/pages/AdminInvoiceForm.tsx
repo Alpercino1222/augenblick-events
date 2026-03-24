@@ -5,12 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useLocation, useParams, useSearch } from "wouter";
+import AdminLayout from "@/components/AdminLayout";
 import {
-  FileText,
-  Camera,
-  LogOut,
-  LayoutDashboard,
-  Receipt,
   ArrowLeft,
   Plus,
   Trash2,
@@ -58,13 +54,12 @@ export default function AdminInvoiceForm() {
     taxRate: "19",
     notes: "Vielen Dank für Ihr Vertrauen in Augenblick Events!\nBitte überweisen Sie den Betrag innerhalb von 14 Tagen.",
     issueDate: new Date().toISOString().split("T")[0],
-    dueDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+    dueDate: new Date(Date.now() + 14 * 86400000).toISOString().split("T")[0],
     status: "draft" as "draft" | "sent" | "paid" | "cancelled",
   });
 
   const [items, setItems] = useState<LineItem[]>([
-    { description: prefillPackage ? `Fotospiegel-Verleih Paket "${prefillPackage}"` : "Fotospiegel-Verleih", quantity: 1, unitPrice: 349 },
-    { description: "Auf- und Abbau inkl. Einweisung", quantity: 1, unitPrice: 0 },
+    { description: prefillPackage || "", quantity: 1, unitPrice: 0 },
   ]);
 
   // Load next invoice number
@@ -74,7 +69,7 @@ export default function AdminInvoiceForm() {
     }
   }, [nextNumber, isEdit]);
 
-  // Load existing invoice for editing
+  // Load existing invoice
   useEffect(() => {
     if (existingInvoice) {
       setForm({
@@ -85,29 +80,30 @@ export default function AdminInvoiceForm() {
         clientAddress: existingInvoice.clientAddress ?? "",
         eventDate: existingInvoice.eventDate ?? "",
         eventDescription: existingInvoice.eventDescription ?? "",
-        taxRate: existingInvoice.taxRate ?? "19",
+        taxRate: String(existingInvoice.taxRate ?? 19),
         notes: existingInvoice.notes ?? "",
-        issueDate: existingInvoice.issueDate ?? "",
+        issueDate: existingInvoice.issueDate ?? new Date().toISOString().split("T")[0],
         dueDate: existingInvoice.dueDate ?? "",
-        status: (existingInvoice.status ?? "draft") as any,
+        status: (existingInvoice.status as any) ?? "draft",
       });
-      try {
-        setItems(JSON.parse(existingInvoice.items ?? "[]"));
-      } catch {
-        setItems([]);
+      if (existingInvoice.items) {
+        try {
+          const parsed = typeof existingInvoice.items === "string"
+            ? JSON.parse(existingInvoice.items)
+            : existingInvoice.items;
+          if (Array.isArray(parsed) && parsed.length > 0) setItems(parsed);
+        } catch {}
       }
     }
   }, [existingInvoice]);
 
-  const subtotal = items.reduce((s, i) => s + i.quantity * i.unitPrice, 0);
+  const subtotal = items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0);
   const taxAmount = subtotal * (parseFloat(form.taxRate) / 100);
   const total = subtotal + taxAmount;
 
-  const utils = trpc.useUtils();
   const createMutation = trpc.invoice.create.useMutation({
     onSuccess: () => {
       toast.success("Rechnung erstellt!");
-      utils.invoice.list.invalidate();
       navigate("/admin/rechnungen");
     },
     onError: () => toast.error("Fehler beim Erstellen"),
@@ -115,14 +111,14 @@ export default function AdminInvoiceForm() {
 
   const updateMutation = trpc.invoice.update.useMutation({
     onSuccess: () => {
-      toast.success("Rechnung gespeichert!");
-      utils.invoice.list.invalidate();
+      toast.success("Rechnung aktualisiert!");
+      navigate("/admin/rechnungen");
     },
     onError: () => toast.error("Fehler beim Speichern"),
   });
 
   const handleSave = () => {
-    const payload = {
+    const data = {
       invoiceNumber: form.invoiceNumber,
       clientName: form.clientName,
       clientEmail: form.clientEmail || undefined,
@@ -131,27 +127,26 @@ export default function AdminInvoiceForm() {
       eventDate: form.eventDate || undefined,
       eventDescription: form.eventDescription || undefined,
       items: JSON.stringify(items),
-      subtotal: subtotal.toFixed(2),
+      subtotal: subtotal.toString(),
       taxRate: form.taxRate,
-      taxAmount: taxAmount.toFixed(2),
-      total: total.toFixed(2),
+      taxAmount: taxAmount.toString(),
+      total: total.toString(),
       notes: form.notes || undefined,
-      issueDate: form.issueDate || undefined,
+      issueDate: form.issueDate,
       dueDate: form.dueDate || undefined,
+      inquiryId: prefillInquiryId,
     };
 
     if (isEdit && invoiceId) {
-      updateMutation.mutate({ id: invoiceId, ...payload, status: form.status });
+      updateMutation.mutate({ id: invoiceId, ...data, status: form.status });
     } else {
-      createMutation.mutate({ ...payload, inquiryId: prefillInquiryId });
+      createMutation.mutate(data);
     }
   };
 
   const printRef = useRef<HTMLDivElement>(null);
 
   const handlePrint = () => {
-    const printContent = document.getElementById("invoice-print-area");
-    if (!printContent) return;
     const win = window.open("", "_blank");
     if (!win) return;
     win.document.write(`
@@ -163,8 +158,6 @@ export default function AdminInvoiceForm() {
           * { margin: 0; padding: 0; box-sizing: border-box; }
           body { font-family: 'Arial', sans-serif; font-size: 12px; color: #1a1a1a; padding: 40px; }
           .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; }
-          .company-name { font-size: 24px; font-weight: bold; color: #1a1a1a; }
-          .company-sub { color: #C8A96E; font-size: 13px; margin-top: 2px; }
           .company-details { font-size: 11px; color: #666; margin-top: 8px; line-height: 1.6; }
           .invoice-title { text-align: right; }
           .invoice-title h1 { font-size: 28px; font-weight: bold; color: #C8A96E; }
@@ -187,8 +180,7 @@ export default function AdminInvoiceForm() {
       <body>
         <div class="header">
           <div>
-            <div class="company-name">AUGENBLICK</div>
-            <div class="company-sub">events</div>
+            <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663234853310/VNEAZQM38qzAD6TzimHaYW/logo-cropped_0bfee93e.png" alt="Augenblick Events" style="height: 50px; width: auto; margin-bottom: 10px; display: block;" />
             <div class="company-details">
               Augenblick Events<br>
               Rheinhessen<br>
@@ -235,20 +227,20 @@ export default function AdminInvoiceForm() {
                 <td>${i + 1}</td>
                 <td>${item.description}</td>
                 <td class="text-right">${item.quantity}</td>
-                <td class="text-right">${item.unitPrice.toFixed(2)} €</td>
-                <td class="text-right">${(item.quantity * item.unitPrice).toFixed(2)} €</td>
+                <td class="text-right">${item.unitPrice.toFixed(2)} \u20ac</td>
+                <td class="text-right">${(item.quantity * item.unitPrice).toFixed(2)} \u20ac</td>
               </tr>
             `).join("")}
           </tbody>
         </table>
         <div class="totals">
-          <div class="totals-row"><span>Nettobetrag</span><span>${subtotal.toFixed(2)} €</span></div>
-          <div class="totals-row"><span>MwSt. ${form.taxRate}%</span><span>${taxAmount.toFixed(2)} €</span></div>
-          <div class="totals-row total"><span>Gesamtbetrag</span><span>${total.toFixed(2)} €</span></div>
+          <div class="totals-row"><span>Nettobetrag</span><span>${subtotal.toFixed(2)} \u20ac</span></div>
+          <div class="totals-row"><span>MwSt. ${form.taxRate}%</span><span>${taxAmount.toFixed(2)} \u20ac</span></div>
+          <div class="totals-row total"><span>Gesamtbetrag</span><span>${total.toFixed(2)} \u20ac</span></div>
         </div>
         ${form.notes ? `<div class="notes">${form.notes.replace(/\n/g, "<br>")}</div>` : ""}
         <div class="footer">
-          Augenblick Events · Rheinhessen · info@augenblick-events.de · www.augenblick-events.de
+          Augenblick Events | Rheinhessen | info@augenblick-events.de | www.augenblick-events.de
         </div>
       </body>
       </html>
@@ -266,264 +258,177 @@ export default function AdminInvoiceForm() {
   const isPending = createMutation.isPending || updateMutation.isPending;
 
   return (
-    <div className="min-h-screen bg-gray-950 flex">
-      {/* Sidebar */}
-      <aside className="w-64 bg-gray-900 border-r border-gray-800 flex flex-col">
-        <div className="p-6 border-b border-gray-800">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#C8A96E]/10 border border-[#C8A96E]/20 flex items-center justify-center">
-              <Camera className="w-5 h-5 text-[#C8A96E]" />
-            </div>
+    <AdminLayout activePath="/admin/rechnungen">
+      {/* Header */}
+      <div className="bg-gray-900 border-b border-gray-800 px-4 md:px-8 py-4 md:py-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3 md:gap-4">
+            <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white" onClick={() => navigate("/admin/rechnungen")}>
+              <ArrowLeft className="w-4 h-4 mr-1" />Zurück
+            </Button>
             <div>
-              <p className="text-white font-semibold text-sm">Augenblick</p>
-              <p className="text-gray-500 text-xs">Admin Panel</p>
-            </div>
-          </div>
-        </div>
-        <nav className="flex-1 p-4 space-y-1">
-          <button onClick={() => navigate("/admin")} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-400 hover:bg-gray-800 hover:text-white text-sm font-medium transition-colors">
-            <LayoutDashboard className="w-4 h-4" />Übersicht
-          </button>
-          <button onClick={() => navigate("/admin/anfragen")} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-400 hover:bg-gray-800 hover:text-white text-sm font-medium transition-colors">
-            <FileText className="w-4 h-4" />Anfragen
-          </button>
-          <button onClick={() => navigate("/admin/rechnungen")} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-[#C8A96E]/10 text-[#C8A96E] text-sm font-medium">
-            <Receipt className="w-4 h-4" />Rechnungen
-          </button>
-        </nav>
-        <div className="p-4 border-t border-gray-800">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-8 h-8 rounded-full bg-[#C8A96E]/20 flex items-center justify-center">
-              <span className="text-[#C8A96E] text-xs font-bold">{user?.name?.charAt(0)?.toUpperCase() ?? "A"}</span>
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-white text-sm font-medium truncate">{user?.name ?? "Admin"}</p>
-              <p className="text-gray-500 text-xs truncate">{user?.email ?? ""}</p>
+              <h1 className="text-lg md:text-xl font-bold text-white">{isEdit ? "Rechnung bearbeiten" : "Neue Rechnung"}</h1>
+              <p className="text-gray-400 text-xs md:text-sm mt-0.5">{form.invoiceNumber}</p>
             </div>
           </div>
           <div className="flex gap-2">
-            <Button variant="ghost" size="sm" className="flex-1 text-gray-400 hover:text-white hover:bg-gray-800 text-xs h-8" onClick={() => navigate("/")}>Website</Button>
-            <Button variant="ghost" size="sm" className="text-gray-400 hover:text-red-400 hover:bg-gray-800 h-8 w-8 p-0" onClick={() => logout()}>
-              <LogOut className="w-4 h-4" />
+            <Button variant="outline" size="sm" className="border-gray-700 text-gray-300 hover:bg-gray-800 hover:text-white text-xs md:text-sm" onClick={handlePrint}>
+              <Printer className="w-4 h-4 mr-1 md:mr-2" />PDF
+            </Button>
+            <Button size="sm" className="bg-[#C8A96E] hover:bg-[#B8995E] text-white text-xs md:text-sm" onClick={handleSave} disabled={isPending}>
+              {isPending ? <RefreshCw className="w-4 h-4 animate-spin mr-1" /> : <Save className="w-4 h-4 mr-1" />}
+              Speichern
             </Button>
           </div>
         </div>
-      </aside>
+      </div>
 
-      {/* Main Content */}
-      <main className="flex-1 overflow-auto">
-        <div className="bg-gray-900 border-b border-gray-800 px-8 py-5">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white" onClick={() => navigate("/admin/rechnungen")}>
-                <ArrowLeft className="w-4 h-4 mr-1" />Zurück
-              </Button>
-              <div>
-                <h1 className="text-xl font-bold text-white">{isEdit ? "Rechnung bearbeiten" : "Neue Rechnung"}</h1>
-                <p className="text-gray-400 text-sm mt-0.5">{form.invoiceNumber}</p>
+      <div className="p-4 md:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Left: Invoice Form */}
+          <div className="lg:col-span-2 space-y-6">
+            {/* Client Info */}
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-4 md:p-6">
+              <h2 className="text-white font-semibold mb-4">Kundeninformationen</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Name *</label>
+                  <Input value={form.clientName} onChange={(e) => setForm({ ...form, clientName: e.target.value })} className="bg-gray-800 border-gray-700 text-white" required />
+                </div>
+                <div>
+                  <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">E-Mail</label>
+                  <Input type="email" value={form.clientEmail} onChange={(e) => setForm({ ...form, clientEmail: e.target.value })} className="bg-gray-800 border-gray-700 text-white" />
+                </div>
+                <div>
+                  <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Telefon</label>
+                  <Input value={form.clientPhone} onChange={(e) => setForm({ ...form, clientPhone: e.target.value })} className="bg-gray-800 border-gray-700 text-white" />
+                </div>
+                <div>
+                  <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Event-Datum</label>
+                  <Input type="date" value={form.eventDate} onChange={(e) => setForm({ ...form, eventDate: e.target.value })} className="bg-gray-800 border-gray-700 text-white" />
+                </div>
+              </div>
+              <div className="mt-4">
+                <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Adresse</label>
+                <Textarea value={form.clientAddress} onChange={(e) => setForm({ ...form, clientAddress: e.target.value })} className="bg-gray-800 border-gray-700 text-white min-h-[60px]" placeholder="Straße, PLZ, Ort" />
+              </div>
+              <div className="mt-4">
+                <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Leistungsbeschreibung</label>
+                <Input value={form.eventDescription} onChange={(e) => setForm({ ...form, eventDescription: e.target.value })} className="bg-gray-800 border-gray-700 text-white" placeholder="z.B. Fotospiegel-Verleih: Classic Paket" />
               </div>
             </div>
-            <div className="flex gap-2">
-              <Button variant="outline" className="border-gray-700 text-gray-300 hover:bg-gray-800 hover:text-white" onClick={handlePrint}>
-                <Printer className="w-4 h-4 mr-2" />Drucken / PDF
-              </Button>
-              <Button className="bg-[#C8A96E] hover:bg-[#B8995E] text-white" onClick={handleSave} disabled={isPending}>
-                {isPending ? <RefreshCw className="w-4 h-4 animate-spin mr-2" /> : <Save className="w-4 h-4 mr-2" />}
-                Speichern
-              </Button>
+
+            {/* Line Items */}
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-4 md:p-6">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-white font-semibold">Positionen</h2>
+                <Button variant="outline" size="sm" className="border-gray-700 text-gray-300 hover:bg-gray-800 text-xs" onClick={addItem}>
+                  <Plus className="w-3 h-3 mr-1" />Position
+                </Button>
+              </div>
+              <div className="space-y-3">
+                {items.map((item, i) => (
+                  <div key={i} className="grid grid-cols-12 gap-2 items-end">
+                    <div className="col-span-12 md:col-span-5">
+                      {i === 0 && <label className="text-gray-500 text-xs mb-1 block">Beschreibung</label>}
+                      <Input value={item.description} onChange={(e) => updateItem(i, "description", e.target.value)} className="bg-gray-800 border-gray-700 text-white text-sm" placeholder="Leistung" />
+                    </div>
+                    <div className="col-span-4 md:col-span-2">
+                      {i === 0 && <label className="text-gray-500 text-xs mb-1 block">Menge</label>}
+                      <Input type="number" min={1} value={item.quantity} onChange={(e) => updateItem(i, "quantity", parseInt(e.target.value) || 0)} className="bg-gray-800 border-gray-700 text-white text-sm" />
+                    </div>
+                    <div className="col-span-4 md:col-span-3">
+                      {i === 0 && <label className="text-gray-500 text-xs mb-1 block">Einzelpreis (\u20ac)</label>}
+                      <Input type="number" min={0} step={0.01} value={item.unitPrice} onChange={(e) => updateItem(i, "unitPrice", parseFloat(e.target.value) || 0)} className="bg-gray-800 border-gray-700 text-white text-sm" />
+                    </div>
+                    <div className="col-span-3 md:col-span-1 flex items-center justify-center gap-2">
+                      <span className="text-gray-400 text-sm hidden md:inline">{(item.quantity * item.unitPrice).toFixed(2)}\u20ac</span>
+                      {items.length > 1 && (
+                        <button onClick={() => removeItem(i)} className="text-red-400 hover:text-red-300 p-1">
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                    <div className="col-span-1 md:hidden flex items-center">
+                      <span className="text-gray-400 text-xs">{(item.quantity * item.unitPrice).toFixed(2)}\u20ac</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Notes */}
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-4 md:p-6">
+              <h2 className="text-white font-semibold mb-4">Notizen / Zahlungshinweis</h2>
+              <Textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="bg-gray-800 border-gray-700 text-white min-h-[80px]" />
             </div>
           </div>
-        </div>
 
-        <div className="p-8">
-          <div className="grid grid-cols-3 gap-6">
-            {/* Left: Invoice Form */}
-            <div className="col-span-2 space-y-6">
-              {/* Client Info */}
-              <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
-                <h2 className="text-white font-semibold mb-4">Kundendaten</h2>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Name *</label>
-                    <Input value={form.clientName} onChange={(e) => setForm({ ...form, clientName: e.target.value })} className="bg-gray-800 border-gray-700 text-white" placeholder="Max Mustermann" />
-                  </div>
-                  <div>
-                    <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">E-Mail</label>
-                    <Input value={form.clientEmail} onChange={(e) => setForm({ ...form, clientEmail: e.target.value })} className="bg-gray-800 border-gray-700 text-white" placeholder="max@beispiel.de" />
-                  </div>
-                  <div>
-                    <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Telefon</label>
-                    <Input value={form.clientPhone} onChange={(e) => setForm({ ...form, clientPhone: e.target.value })} className="bg-gray-800 border-gray-700 text-white" placeholder="0176 12345678" />
-                  </div>
-                  <div>
-                    <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Event-Datum</label>
-                    <Input type="date" value={form.eventDate} onChange={(e) => setForm({ ...form, eventDate: e.target.value })} className="bg-gray-800 border-gray-700 text-white" />
-                  </div>
-                  <div className="col-span-2">
-                    <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Adresse</label>
-                    <Textarea value={form.clientAddress} onChange={(e) => setForm({ ...form, clientAddress: e.target.value })} className="bg-gray-800 border-gray-700 text-white min-h-[80px] resize-none" placeholder="Straße, PLZ Ort" />
-                  </div>
-                  <div className="col-span-2">
-                    <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Leistungsbeschreibung</label>
-                    <Input value={form.eventDescription} onChange={(e) => setForm({ ...form, eventDescription: e.target.value })} className="bg-gray-800 border-gray-700 text-white" placeholder="z.B. Fotospiegel-Verleih Hochzeit" />
-                  </div>
+          {/* Right: Invoice Details & Summary */}
+          <div className="space-y-6">
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-4 md:p-6">
+              <h2 className="text-white font-semibold mb-4">Rechnungsdetails</h2>
+              <div className="space-y-4">
+                <div>
+                  <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Rechnungsnummer</label>
+                  <Input value={form.invoiceNumber} onChange={(e) => setForm({ ...form, invoiceNumber: e.target.value })} className="bg-gray-800 border-gray-700 text-white font-mono" />
                 </div>
-              </div>
-
-              {/* Line Items */}
-              <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-white font-semibold">Positionen</h2>
-                  <Button size="sm" variant="outline" className="border-gray-700 text-gray-300 hover:bg-gray-800 text-xs h-8" onClick={addItem}>
-                    <Plus className="w-3 h-3 mr-1" />Position hinzufügen
-                  </Button>
+                <div>
+                  <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Rechnungsdatum</label>
+                  <Input type="date" value={form.issueDate} onChange={(e) => setForm({ ...form, issueDate: e.target.value })} className="bg-gray-800 border-gray-700 text-white" />
                 </div>
-                <div className="space-y-3">
-                  {/* Header */}
-                  <div className="grid grid-cols-12 gap-3 text-xs font-medium text-gray-500 uppercase tracking-wider px-1">
-                    <div className="col-span-6">Beschreibung</div>
-                    <div className="col-span-2 text-right">Menge</div>
-                    <div className="col-span-3 text-right">Einzelpreis (€)</div>
-                    <div className="col-span-1"></div>
-                  </div>
-                  {items.map((item, i) => (
-                    <div key={i} className="grid grid-cols-12 gap-3 items-center">
-                      <div className="col-span-6">
-                        <Input
-                          value={item.description}
-                          onChange={(e) => updateItem(i, "description", e.target.value)}
-                          className="bg-gray-800 border-gray-700 text-white text-sm h-9"
-                          placeholder="Leistungsbeschreibung"
-                        />
-                      </div>
-                      <div className="col-span-2">
-                        <Input
-                          type="number"
-                          value={item.quantity}
-                          onChange={(e) => updateItem(i, "quantity", parseFloat(e.target.value) || 0)}
-                          className="bg-gray-800 border-gray-700 text-white text-sm h-9 text-right"
-                          min="0"
-                        />
-                      </div>
-                      <div className="col-span-3">
-                        <Input
-                          type="number"
-                          value={item.unitPrice}
-                          onChange={(e) => updateItem(i, "unitPrice", parseFloat(e.target.value) || 0)}
-                          className="bg-gray-800 border-gray-700 text-white text-sm h-9 text-right"
-                          min="0"
-                          step="0.01"
-                        />
-                      </div>
-                      <div className="col-span-1 flex justify-end">
-                        <Button variant="ghost" size="sm" className="text-gray-600 hover:text-red-400 h-9 w-9 p-0" onClick={() => removeItem(i)}>
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </div>
-                  ))}
+                <div>
+                  <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Fälligkeitsdatum</label>
+                  <Input type="date" value={form.dueDate} onChange={(e) => setForm({ ...form, dueDate: e.target.value })} className="bg-gray-800 border-gray-700 text-white" />
                 </div>
-
-                {/* Totals */}
-                <div className="mt-6 pt-4 border-t border-gray-800 space-y-2">
-                  <div className="flex justify-between text-sm text-gray-400">
-                    <span>Nettobetrag</span>
-                    <span>{subtotal.toFixed(2)} €</span>
-                  </div>
-                  <div className="flex justify-between items-center text-sm text-gray-400">
-                    <div className="flex items-center gap-2">
-                      <span>MwSt.</span>
-                      <Input
-                        type="number"
-                        value={form.taxRate}
-                        onChange={(e) => setForm({ ...form, taxRate: e.target.value })}
-                        className="bg-gray-800 border-gray-700 text-white text-sm h-7 w-16 text-right"
-                      />
-                      <span>%</span>
-                    </div>
-                    <span>{taxAmount.toFixed(2)} €</span>
-                  </div>
-                  <div className="flex justify-between text-lg font-bold text-white pt-2 border-t border-gray-700">
-                    <span>Gesamtbetrag</span>
-                    <span className="text-[#C8A96E]">{total.toFixed(2)} €</span>
-                  </div>
+                <div>
+                  <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">MwSt.-Satz (%)</label>
+                  <Input type="number" min={0} max={100} value={form.taxRate} onChange={(e) => setForm({ ...form, taxRate: e.target.value })} className="bg-gray-800 border-gray-700 text-white" />
                 </div>
-              </div>
-
-              {/* Notes */}
-              <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
-                <h2 className="text-white font-semibold mb-4">Notizen / Zahlungsbedingungen</h2>
-                <Textarea
-                  value={form.notes}
-                  onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                  className="bg-gray-800 border-gray-700 text-white min-h-[100px] resize-none"
-                  placeholder="Zahlungsbedingungen, Bankdaten, etc."
-                />
+                {isEdit && (
+                  <div>
+                    <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Status</label>
+                    <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v as any })}>
+                      <SelectTrigger className="bg-gray-800 border-gray-700 text-white">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent className="bg-gray-800 border-gray-700">
+                        <SelectItem value="draft" className="text-white hover:bg-gray-700">Entwurf</SelectItem>
+                        <SelectItem value="sent" className="text-white hover:bg-gray-700">Gesendet</SelectItem>
+                        <SelectItem value="paid" className="text-white hover:bg-gray-700">Bezahlt</SelectItem>
+                        <SelectItem value="cancelled" className="text-white hover:bg-gray-700">Storniert</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                )}
               </div>
             </div>
 
-            {/* Right: Meta */}
-            <div className="space-y-6">
-              <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
-                <h2 className="text-white font-semibold mb-4">Rechnungsdetails</h2>
-                <div className="space-y-4">
-                  <div>
-                    <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Rechnungsnummer</label>
-                    <Input value={form.invoiceNumber} onChange={(e) => setForm({ ...form, invoiceNumber: e.target.value })} className="bg-gray-800 border-gray-700 text-white font-mono" />
-                  </div>
-                  <div>
-                    <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Rechnungsdatum</label>
-                    <Input type="date" value={form.issueDate} onChange={(e) => setForm({ ...form, issueDate: e.target.value })} className="bg-gray-800 border-gray-700 text-white" />
-                  </div>
-                  <div>
-                    <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Fälligkeitsdatum</label>
-                    <Input type="date" value={form.dueDate} onChange={(e) => setForm({ ...form, dueDate: e.target.value })} className="bg-gray-800 border-gray-700 text-white" />
-                  </div>
-                  {isEdit && (
-                    <div>
-                      <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Status</label>
-                      <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v as any })}>
-                        <SelectTrigger className="bg-gray-800 border-gray-700 text-white">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent className="bg-gray-800 border-gray-700">
-                          <SelectItem value="draft" className="text-white hover:bg-gray-700">Entwurf</SelectItem>
-                          <SelectItem value="sent" className="text-white hover:bg-gray-700">Gesendet</SelectItem>
-                          <SelectItem value="paid" className="text-white hover:bg-gray-700">Bezahlt</SelectItem>
-                          <SelectItem value="cancelled" className="text-white hover:bg-gray-700">Storniert</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  )}
+            {/* Preview Summary */}
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-4 md:p-6">
+              <h2 className="text-white font-semibold mb-4">Zusammenfassung</h2>
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between text-gray-400">
+                  <span>Positionen</span>
+                  <span>{items.length}</span>
                 </div>
-              </div>
-
-              {/* Preview Summary */}
-              <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
-                <h2 className="text-white font-semibold mb-4">Zusammenfassung</h2>
-                <div className="space-y-2 text-sm">
-                  <div className="flex justify-between text-gray-400">
-                    <span>Positionen</span>
-                    <span>{items.length}</span>
-                  </div>
-                  <div className="flex justify-between text-gray-400">
-                    <span>Netto</span>
-                    <span>{subtotal.toFixed(2)} €</span>
-                  </div>
-                  <div className="flex justify-between text-gray-400">
-                    <span>MwSt. ({form.taxRate}%)</span>
-                    <span>{taxAmount.toFixed(2)} €</span>
-                  </div>
-                  <div className="flex justify-between font-bold text-white text-base pt-2 border-t border-gray-700">
-                    <span>Gesamt</span>
-                    <span className="text-[#C8A96E]">{total.toFixed(2)} €</span>
-                  </div>
+                <div className="flex justify-between text-gray-400">
+                  <span>Netto</span>
+                  <span>{subtotal.toFixed(2)} \u20ac</span>
+                </div>
+                <div className="flex justify-between text-gray-400">
+                  <span>MwSt. ({form.taxRate}%)</span>
+                  <span>{taxAmount.toFixed(2)} \u20ac</span>
+                </div>
+                <div className="flex justify-between font-bold text-white text-base pt-2 border-t border-gray-700">
+                  <span>Gesamt</span>
+                  <span className="text-[#C8A96E]">{total.toFixed(2)} \u20ac</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </AdminLayout>
   );
 }

@@ -34,3 +34,7 @@
 
 ## Bugfixes
 - [x] Nach Login wird Startseite statt Admin-Dashboard angezeigt (OAuth Redirect-Fix)
+- [x] Mobile Sidebar: standardmäßig eingeklappt, per Hamburger-Menü ausklappbar
+- [x] Logo in Rechnung einfügen (Augenblick Events Logo im Rechnungs-Header)
+- [x] BUG: E-Mail-Benachrichtigung geht an Manus statt an info@augenblick-events.de (FormSubmit + DB dual)
+- [x] BUG: Gewähltes Paket wird nicht im Kontaktformular/Anfrage gespeichert

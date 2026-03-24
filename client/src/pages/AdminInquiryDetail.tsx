@@ -1,16 +1,12 @@
-import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useLocation, useParams } from "wouter";
+import AdminLayout from "@/components/AdminLayout";
 import {
   FileText,
-  Camera,
-  LogOut,
-  LayoutDashboard,
-  Receipt,
   RefreshCw,
   ArrowLeft,
   Mail,
@@ -28,14 +24,6 @@ import { de } from "date-fns/locale";
 import { useState } from "react";
 import { toast } from "sonner";
 
-const STATUS_COLORS: Record<string, string> = {
-  neu: "bg-blue-100 text-blue-800 border-blue-200",
-  in_bearbeitung: "bg-yellow-100 text-yellow-800 border-yellow-200",
-  angebot_gesendet: "bg-purple-100 text-purple-800 border-purple-200",
-  abgelehnt: "bg-red-100 text-red-800 border-red-200",
-  erledigt: "bg-green-100 text-green-800 border-green-200",
-};
-
 const STATUS_LABELS: Record<string, string> = {
   neu: "Neu",
   in_bearbeitung: "In Bearbeitung",
@@ -45,7 +33,6 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 export default function AdminInquiryDetail() {
-  const { user, logout } = useAuth();
   const [, navigate] = useLocation();
   const params = useParams<{ id: string }>();
   const id = parseInt(params.id ?? "0");
@@ -98,73 +85,32 @@ export default function AdminInquiryDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 flex">
-      {/* Sidebar */}
-      <aside className="w-64 bg-gray-900 border-r border-gray-800 flex flex-col">
-        <div className="p-6 border-b border-gray-800">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#C8A96E]/10 border border-[#C8A96E]/20 flex items-center justify-center">
-              <Camera className="w-5 h-5 text-[#C8A96E]" />
-            </div>
-            <div>
-              <p className="text-white font-semibold text-sm">Augenblick</p>
-              <p className="text-gray-500 text-xs">Admin Panel</p>
-            </div>
+    <AdminLayout activePath="/admin/anfragen">
+      {/* Header */}
+      <div className="bg-gray-900 border-b border-gray-800 px-4 sm:px-8 py-5">
+        <div className="flex items-center gap-3 sm:gap-4">
+          <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white shrink-0" onClick={() => navigate("/admin/anfragen")}>
+            <ArrowLeft className="w-4 h-4 mr-1" />
+            <span className="hidden sm:inline">Zurück</span>
+          </Button>
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-xl font-bold text-white truncate">{inquiry.contactName}</h1>
+            <p className="text-gray-400 text-xs sm:text-sm mt-0.5">
+              Anfrage #{inquiry.id} · {format(new Date(inquiry.createdAt), "dd. MMM yyyy", { locale: de })}
+            </p>
           </div>
         </div>
-        <nav className="flex-1 p-4 space-y-1">
-          <button onClick={() => navigate("/admin")} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-400 hover:bg-gray-800 hover:text-white text-sm font-medium transition-colors">
-            <LayoutDashboard className="w-4 h-4" />Übersicht
-          </button>
-          <button onClick={() => navigate("/admin/anfragen")} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-[#C8A96E]/10 text-[#C8A96E] text-sm font-medium">
-            <FileText className="w-4 h-4" />Anfragen
-          </button>
-          <button onClick={() => navigate("/admin/rechnungen")} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-400 hover:bg-gray-800 hover:text-white text-sm font-medium transition-colors">
-            <Receipt className="w-4 h-4" />Rechnungen
-          </button>
-        </nav>
-        <div className="p-4 border-t border-gray-800">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-8 h-8 rounded-full bg-[#C8A96E]/20 flex items-center justify-center">
-              <span className="text-[#C8A96E] text-xs font-bold">{user?.name?.charAt(0)?.toUpperCase() ?? "A"}</span>
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-white text-sm font-medium truncate">{user?.name ?? "Admin"}</p>
-              <p className="text-gray-500 text-xs truncate">{user?.email ?? ""}</p>
-            </div>
-          </div>
-          <div className="flex gap-2">
-            <Button variant="ghost" size="sm" className="flex-1 text-gray-400 hover:text-white hover:bg-gray-800 text-xs h-8" onClick={() => navigate("/")}>Website</Button>
-            <Button variant="ghost" size="sm" className="text-gray-400 hover:text-red-400 hover:bg-gray-800 h-8 w-8 p-0" onClick={() => logout()}>
-              <LogOut className="w-4 h-4" />
-            </Button>
-          </div>
-        </div>
-      </aside>
+      </div>
 
-      {/* Main Content */}
-      <main className="flex-1 overflow-auto">
-        <div className="bg-gray-900 border-b border-gray-800 px-8 py-5">
-          <div className="flex items-center gap-4">
-            <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white" onClick={() => navigate("/admin/anfragen")}>
-              <ArrowLeft className="w-4 h-4 mr-1" />Zurück
-            </Button>
-            <div>
-              <h1 className="text-xl font-bold text-white">{inquiry.contactName}</h1>
-              <p className="text-gray-400 text-sm mt-0.5">
-                Anfrage #{inquiry.id} · Eingegangen am {format(new Date(inquiry.createdAt), "dd. MMMM yyyy", { locale: de })}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="p-8 grid grid-cols-3 gap-6">
+      <div className="p-4 sm:p-8">
+        {/* Mobile: Status first, then details */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left: Details */}
-          <div className="col-span-2 space-y-6">
+          <div className="lg:col-span-2 space-y-6 order-2 lg:order-1">
             {/* Contact Info */}
-            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-4 sm:p-6">
               <h2 className="text-white font-semibold mb-4">Kontaktdaten</h2>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <InfoRow icon={<Mail className="w-4 h-4" />} label="E-Mail" value={inquiry.contactEmail} href={`mailto:${inquiry.contactEmail}`} />
                 <InfoRow icon={<Phone className="w-4 h-4" />} label="Telefon" value={inquiry.contactPhone ?? "—"} href={inquiry.contactPhone ? `tel:${inquiry.contactPhone}` : undefined} />
                 <InfoRow icon={<Calendar className="w-4 h-4" />} label="Event-Datum" value={inquiry.eventDate ?? "—"} />
@@ -176,16 +122,16 @@ export default function AdminInquiryDetail() {
 
             {/* Message */}
             {inquiry.message && (
-              <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+              <div className="bg-gray-900 border border-gray-800 rounded-2xl p-4 sm:p-6">
                 <h2 className="text-white font-semibold mb-3 flex items-center gap-2">
                   <MessageSquare className="w-4 h-4 text-gray-400" />Nachricht des Kunden
                 </h2>
-                <p className="text-gray-300 leading-relaxed whitespace-pre-wrap">{inquiry.message}</p>
+                <p className="text-gray-300 leading-relaxed whitespace-pre-wrap text-sm">{inquiry.message}</p>
               </div>
             )}
 
             {/* Invoices */}
-            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-4 sm:p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-white font-semibold">Rechnungen</h2>
                 <Button
@@ -193,7 +139,7 @@ export default function AdminInquiryDetail() {
                   className="bg-[#C8A96E] hover:bg-[#B8995E] text-white text-xs h-8"
                   onClick={() => navigate(`/admin/rechnungen/neu?inquiryId=${inquiry.id}&name=${encodeURIComponent(inquiry.contactName)}&email=${encodeURIComponent(inquiry.contactEmail)}&phone=${encodeURIComponent(inquiry.contactPhone ?? "")}&eventDate=${encodeURIComponent(inquiry.eventDate ?? "")}&package=${encodeURIComponent(inquiry.packageSelected ?? "")}`)}
                 >
-                  <Plus className="w-3 h-3 mr-1" />Rechnung erstellen
+                  <Plus className="w-3 h-3 mr-1" />Rechnung
                 </Button>
               </div>
               {!invoices || invoices.length === 0 ? (
@@ -217,8 +163,8 @@ export default function AdminInquiryDetail() {
           </div>
 
           {/* Right: Status & Notes */}
-          <div className="space-y-6">
-            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+          <div className="space-y-6 order-1 lg:order-2">
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-4 sm:p-6">
               <h2 className="text-white font-semibold mb-4">Status & Bearbeitung</h2>
               <div className="space-y-4">
                 <div>
@@ -255,7 +201,7 @@ export default function AdminInquiryDetail() {
             </div>
 
             {/* Quick Actions */}
-            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-4 sm:p-6">
               <h2 className="text-white font-semibold mb-4">Schnellaktionen</h2>
               <div className="space-y-2">
                 <Button variant="outline" size="sm" className="w-full justify-start bg-transparent border-gray-700 text-gray-300 hover:bg-gray-800 hover:text-white text-xs h-9" asChild>
@@ -274,8 +220,8 @@ export default function AdminInquiryDetail() {
             </div>
           </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </AdminLayout>
   );
 }
 

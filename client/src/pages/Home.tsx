@@ -436,8 +436,8 @@ export default function Home() {
                   <span>Kein Sofortdruck</span>
                 </li>
               </ul>
-              <Button className="w-full bg-gray-900 text-white hover:bg-gray-800 rounded-xl h-12" asChild>
-                <a href="#contact">Anfragen</a>
+              <Button className="w-full bg-gray-900 text-white hover:bg-gray-800 rounded-xl h-12" onClick={() => { setFormState(f => ({ ...f, package: 'Digital (249€)' })); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}>
+                Anfragen
               </Button>
             </div>
 
@@ -472,8 +472,8 @@ export default function Home() {
                   <span>Individuelles Druck-Layout</span>
                 </li>
               </ul>
-              <Button className="w-full bg-primary text-white hover:bg-primary/90 rounded-xl h-12 shadow-lg shadow-primary/20" asChild>
-                <a href="#contact">Termin sichern</a>
+              <Button className="w-full bg-primary text-white hover:bg-primary/90 rounded-xl h-12 shadow-lg shadow-primary/20" onClick={() => { setFormState(f => ({ ...f, package: 'Classic (349€)' })); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}>
+                Termin sichern
               </Button>
             </div>
 
@@ -505,8 +505,8 @@ export default function Home() {
                   <span>USB-Stick mit allen Bildern</span>
                 </li>
               </ul>
-              <Button className="w-full bg-gray-900 text-white hover:bg-gray-800 rounded-xl h-12" asChild>
-                <a href="#contact">Anfragen</a>
+              <Button className="w-full bg-gray-900 text-white hover:bg-gray-800 rounded-xl h-12" onClick={() => { setFormState(f => ({ ...f, package: 'Premium (449€)' })); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}>
+                Anfragen
               </Button>
             </div>
           </div>
@@ -532,6 +532,17 @@ export default function Home() {
             </div>
 
             <form onSubmit={handleSubmit} className="relative z-10 max-w-xl mx-auto space-y-6">
+              {formState.package && (
+                <div className="flex items-center justify-between bg-primary/10 border border-primary/20 rounded-xl px-4 py-3">
+                  <div>
+                    <p className="text-xs text-primary font-medium uppercase tracking-wider">Gewähltes Paket</p>
+                    <p className="text-gray-900 font-bold">{formState.package}</p>
+                  </div>
+                  <button type="button" onClick={() => setFormState(f => ({ ...f, package: '' }))} className="text-gray-400 hover:text-gray-600">
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label htmlFor="name" className="text-sm font-medium text-gray-700">Dein Name *</label>
