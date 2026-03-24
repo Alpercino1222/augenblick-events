@@ -14,7 +14,7 @@ import {
   Printer,
   RefreshCw,
 } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { toast } from "sonner";
 
 interface LineItem {
@@ -23,8 +23,10 @@ interface LineItem {
   unitPrice: number;
 }
 
+const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663234853310/VNEAZQM38qzAD6TzimHaYW/logo-cropped_0bfee93e.png";
+
 export default function AdminInvoiceForm() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const [, navigate] = useLocation();
   const params = useParams<{ id: string }>();
   const search = useSearch();
@@ -32,7 +34,6 @@ export default function AdminInvoiceForm() {
   const isEdit = params.id && params.id !== "neu";
   const invoiceId = isEdit ? parseInt(params.id!) : null;
 
-  // Pre-fill from inquiry params
   const prefillName = searchParams.get("name") ?? "";
   const prefillEmail = searchParams.get("email") ?? "";
   const prefillPhone = searchParams.get("phone") ?? "";
@@ -52,24 +53,23 @@ export default function AdminInvoiceForm() {
     eventDate: prefillEventDate,
     eventDescription: prefillPackage ? `Fotospiegel-Verleih: ${prefillPackage}` : "",
     taxRate: "19",
-    notes: "Vielen Dank für Ihr Vertrauen in Augenblick Events!\nBitte überweisen Sie den Betrag innerhalb von 14 Tagen.",
+    notes: "Zahlbar innerhalb von 14 Tagen ab Rechnungsdatum netto.",
     issueDate: new Date().toISOString().split("T")[0],
     dueDate: new Date(Date.now() + 14 * 86400000).toISOString().split("T")[0],
     status: "draft" as "draft" | "sent" | "paid" | "cancelled",
+    kleinunternehmer: false,
   });
 
   const [items, setItems] = useState<LineItem[]>([
     { description: prefillPackage || "", quantity: 1, unitPrice: 0 },
   ]);
 
-  // Load next invoice number
   useEffect(() => {
     if (nextNumber && !isEdit) {
       setForm((f) => ({ ...f, invoiceNumber: nextNumber }));
     }
   }, [nextNumber, isEdit]);
 
-  // Load existing invoice
   useEffect(() => {
     if (existingInvoice) {
       setForm({
@@ -81,10 +81,11 @@ export default function AdminInvoiceForm() {
         eventDate: existingInvoice.eventDate ?? "",
         eventDescription: existingInvoice.eventDescription ?? "",
         taxRate: String(existingInvoice.taxRate ?? 19),
-        notes: existingInvoice.notes ?? "",
+        notes: existingInvoice.notes ?? "Zahlbar innerhalb von 14 Tagen ab Rechnungsdatum netto.",
         issueDate: existingInvoice.issueDate ?? new Date().toISOString().split("T")[0],
         dueDate: existingInvoice.dueDate ?? "",
         status: (existingInvoice.status as any) ?? "draft",
+        kleinunternehmer: false,
       });
       if (existingInvoice.items) {
         try {
@@ -97,23 +98,18 @@ export default function AdminInvoiceForm() {
     }
   }, [existingInvoice]);
 
-  const subtotal = items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0);
-  const taxAmount = subtotal * (parseFloat(form.taxRate) / 100);
+  const subtotal = items.reduce((sum, item) => sum + (item.quantity || 0) * (item.unitPrice || 0), 0);
+  const taxRateNum = form.kleinunternehmer ? 0 : (parseFloat(form.taxRate) || 0);
+  const taxAmount = subtotal * (taxRateNum / 100);
   const total = subtotal + taxAmount;
 
   const createMutation = trpc.invoice.create.useMutation({
-    onSuccess: () => {
-      toast.success("Rechnung erstellt!");
-      navigate("/admin/rechnungen");
-    },
+    onSuccess: () => { toast.success("Rechnung erstellt!"); navigate("/admin/rechnungen"); },
     onError: () => toast.error("Fehler beim Erstellen"),
   });
 
   const updateMutation = trpc.invoice.update.useMutation({
-    onSuccess: () => {
-      toast.success("Rechnung aktualisiert!");
-      navigate("/admin/rechnungen");
-    },
+    onSuccess: () => { toast.success("Rechnung aktualisiert!"); navigate("/admin/rechnungen"); },
     onError: () => toast.error("Fehler beim Speichern"),
   });
 
@@ -128,7 +124,7 @@ export default function AdminInvoiceForm() {
       eventDescription: form.eventDescription || undefined,
       items: JSON.stringify(items),
       subtotal: subtotal.toString(),
-      taxRate: form.taxRate,
+      taxRate: form.kleinunternehmer ? "0" : form.taxRate,
       taxAmount: taxAmount.toString(),
       total: total.toString(),
       notes: form.notes || undefined,
@@ -136,7 +132,6 @@ export default function AdminInvoiceForm() {
       dueDate: form.dueDate || undefined,
       inquiryId: prefillInquiryId,
     };
-
     if (isEdit && invoiceId) {
       updateMutation.mutate({ id: invoiceId, ...data, status: form.status });
     } else {
@@ -144,109 +139,134 @@ export default function AdminInvoiceForm() {
     }
   };
 
-  const printRef = useRef<HTMLDivElement>(null);
-
   const handlePrint = () => {
     const win = window.open("", "_blank");
     if (!win) return;
-    win.document.write(`
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <title>Rechnung ${form.invoiceNumber}</title>
-        <style>
-          * { margin: 0; padding: 0; box-sizing: border-box; }
-          body { font-family: 'Arial', sans-serif; font-size: 12px; color: #1a1a1a; padding: 40px; }
-          .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; }
-          .company-details { font-size: 11px; color: #666; margin-top: 8px; line-height: 1.6; }
-          .invoice-title { text-align: right; }
-          .invoice-title h1 { font-size: 28px; font-weight: bold; color: #C8A96E; }
-          .invoice-title p { color: #666; font-size: 12px; margin-top: 4px; }
-          .divider { border: none; border-top: 2px solid #C8A96E; margin: 24px 0; }
-          .billing { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 32px; }
-          .billing-section h3 { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #999; margin-bottom: 8px; }
-          .billing-section p { line-height: 1.6; }
-          table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
-          th { background: #f5f5f5; padding: 10px 12px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #666; }
-          td { padding: 10px 12px; border-bottom: 1px solid #eee; }
-          .text-right { text-align: right; }
-          .totals { margin-left: auto; width: 280px; }
-          .totals-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; }
-          .totals-row.total { font-weight: bold; font-size: 16px; border-top: 2px solid #C8A96E; padding-top: 10px; margin-top: 4px; color: #C8A96E; }
-          .notes { margin-top: 32px; padding: 16px; background: #f9f9f9; border-radius: 8px; font-size: 11px; color: #666; line-height: 1.6; }
-          .footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #eee; font-size: 10px; color: #999; text-align: center; }
-        </style>
-      </head>
-      <body>
-        <div class="header">
-          <div>
-            <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663234853310/VNEAZQM38qzAD6TzimHaYW/logo-cropped_0bfee93e.png" alt="Augenblick Events" style="height: 50px; width: auto; margin-bottom: 10px; display: block;" />
-            <div class="company-details">
-              Augenblick Events<br>
-              Rheinhessen<br>
-              Tel: 0176 64099301<br>
-              info@augenblick-events.de<br>
-              www.augenblick-events.de
-            </div>
-          </div>
-          <div class="invoice-title">
-            <h1>RECHNUNG</h1>
-            <p>Nr. ${form.invoiceNumber}</p>
-            <p>Datum: ${form.issueDate}</p>
-            <p>Fällig: ${form.dueDate}</p>
-          </div>
-        </div>
-        <hr class="divider">
-        <div class="billing">
-          <div class="billing-section">
-            <h3>Rechnungsempfänger</h3>
-            <p><strong>${form.clientName}</strong><br>
-            ${form.clientAddress ? form.clientAddress.replace(/\n/g, "<br>") : ""}<br>
-            ${form.clientEmail ? `E-Mail: ${form.clientEmail}<br>` : ""}
-            ${form.clientPhone ? `Tel: ${form.clientPhone}` : ""}</p>
-          </div>
-          <div class="billing-section">
-            <h3>Event-Details</h3>
-            <p>${form.eventDate ? `Datum: <strong>${form.eventDate}</strong><br>` : ""}
-            ${form.eventDescription ? `Leistung: ${form.eventDescription}` : ""}</p>
-          </div>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Pos.</th>
-              <th>Beschreibung</th>
-              <th class="text-right">Menge</th>
-              <th class="text-right">Einzelpreis</th>
-              <th class="text-right">Gesamt</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${items.map((item, i) => `
-              <tr>
-                <td>${i + 1}</td>
-                <td>${item.description}</td>
-                <td class="text-right">${item.quantity}</td>
-                <td class="text-right">${item.unitPrice.toFixed(2)} €</td>
-                <td class="text-right">${(item.quantity * item.unitPrice).toFixed(2)} €</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-        <div class="totals">
-          <div class="totals-row"><span>Nettobetrag</span><span>${subtotal.toFixed(2)} €</span></div>
-          <div class="totals-row"><span>MwSt. ${form.taxRate}%</span><span>${taxAmount.toFixed(2)} €</span></div>
-          <div class="totals-row total"><span>Gesamtbetrag</span><span>${total.toFixed(2)} €</span></div>
-        </div>
-        ${form.notes ? `<div class="notes">${form.notes.replace(/\n/g, "<br>")}</div>` : ""}
-        <div class="footer">
-          Augenblick Events | Rheinhessen | info@augenblick-events.de | www.augenblick-events.de
-        </div>
-      </body>
-      </html>
-    `);
+
+    const formatDate = (d: string) => {
+      if (!d) return "";
+      const parts = d.split("-");
+      if (parts.length === 3) return `${parts[2]}.${parts[1]}.${parts[0]}`;
+      return d;
+    };
+
+    const itemsHtml = items.map((item, i) => `
+      <tr>
+        <td>${item.description || ""}</td>
+        <td style="text-align:center">${item.quantity}</td>
+        <td style="text-align:right">&euro; ${(item.unitPrice || 0).toFixed(2)}</td>
+        <td style="text-align:right">&euro; ${((item.quantity || 0) * (item.unitPrice || 0)).toFixed(2)}</td>
+      </tr>
+    `).join("");
+
+    const totalsHtml = form.kleinunternehmer
+      ? `<div class="total-row total-final"><span>GESAMTBETRAG:</span><span>&euro; ${total.toFixed(2)}</span></div>`
+      : `
+        <div class="total-row"><span>Nettobetrag</span><span>&euro; ${subtotal.toFixed(2)}</span></div>
+        <div class="total-row"><span>MwSt. ${form.taxRate}%</span><span>&euro; ${taxAmount.toFixed(2)}</span></div>
+        <div class="total-row total-final"><span>GESAMTBETRAG:</span><span>&euro; ${total.toFixed(2)}</span></div>
+      `;
+
+    const kleinunternehmerText = form.kleinunternehmer
+      ? `<p class="kleinunternehmer"><em>Gem&auml;&szlig; &sect; 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).</em></p>`
+      : "";
+
+    win.document.write(`<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Rechnung ${form.invoiceNumber}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #222; background: #fff; padding: 40px 50px; }
+    .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px; }
+    .logo { height: 70px; width: auto; }
+    .invoice-meta { text-align: right; }
+    .invoice-meta h1 { font-size: 26px; font-weight: bold; color: #111; letter-spacing: 1px; margin-bottom: 8px; }
+    .invoice-meta p { font-size: 12px; color: #444; line-height: 1.7; }
+    .divider { border: none; border-top: 1px solid #ccc; margin: 20px 0; }
+    .recipient { margin-bottom: 28px; }
+    .recipient h3 { font-size: 11px; font-weight: bold; color: #111; margin-bottom: 6px; }
+    .recipient p { font-size: 12px; color: #333; line-height: 1.7; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    thead tr { border-bottom: 2px solid #222; }
+    th { font-size: 11px; font-weight: bold; padding: 8px 10px; text-align: left; color: #111; }
+    th:not(:first-child) { text-align: right; }
+    td { padding: 10px 10px; border-bottom: 1px solid #e0e0e0; font-size: 12px; color: #333; }
+    td:not(:first-child) { text-align: right; }
+    .totals { margin-top: 8px; }
+    .total-row { display: flex; justify-content: space-between; padding: 5px 10px; font-size: 12px; color: #333; }
+    .total-final { background: #f0f0f0; font-weight: bold; font-size: 14px; color: #111; padding: 10px 10px; margin-top: 4px; border-top: 2px solid #222; }
+    .kleinunternehmer { margin-top: 16px; font-size: 11px; color: #555; font-style: italic; }
+    .payment { margin-top: 28px; }
+    .payment h3 { font-size: 11px; font-weight: bold; color: #111; margin-bottom: 4px; }
+    .payment p { font-size: 12px; color: #333; line-height: 1.7; }
+    .footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid #ccc; font-size: 10px; color: #888; text-align: center; }
+    @media print { body { padding: 20px 30px; } }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="${LOGO_URL}" alt="Augenblick Events" class="logo" />
+    <div class="invoice-meta">
+      <h1>RECHNUNG</h1>
+      <p>
+        Rechnungsnummer: ${form.invoiceNumber}<br>
+        Rechnungsdatum: ${formatDate(form.issueDate)}<br>
+        F&auml;lligkeitsdatum: ${formatDate(form.dueDate)}
+      </p>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="recipient">
+    <h3>Rechnungsempf&auml;nger:</h3>
+    <p>
+      <strong>${form.clientName}</strong><br>
+      ${form.clientAddress ? form.clientAddress.replace(/\n/g, "<br>") + "<br>" : ""}
+      ${form.clientEmail ? form.clientEmail + "<br>" : ""}
+      ${form.clientPhone ? form.clientPhone : ""}
+    </p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Beschreibung</th>
+        <th style="text-align:center">Menge</th>
+        <th style="text-align:right">Preis</th>
+        <th style="text-align:right">Gesamt</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${itemsHtml}
+    </tbody>
+  </table>
+
+  <div class="totals">
+    ${totalsHtml}
+  </div>
+
+  ${kleinunternehmerText}
+
+  <div class="payment">
+    <p><strong>Zahlungsbedingungen:</strong><br>${form.notes ? form.notes.replace(/\n/g, "<br>") : "Zahlbar innerhalb von 14 Tagen ab Rechnungsdatum netto."}</p>
+    <br>
+    <p><strong>Bankverbindung:</strong><br>
+    Kontoinhaber: Alper Ko&ccedil;<br>
+    IBAN: DE12 1001 1001 2339 9038 26<br>
+    BIC: NTSBDEB1XXX<br>
+    Bank: N26</p>
+  </div>
+
+  <div class="footer">
+    Augenblick Events &nbsp;|&nbsp; Rheinhessen &nbsp;|&nbsp; Tel: 0176 64099301 &nbsp;|&nbsp; info@augenblick-events.de &nbsp;|&nbsp; www.augenblick-events.de
+  </div>
+</body>
+</html>`);
     win.document.close();
-    win.print();
+    setTimeout(() => win.print(), 500);
   };
 
   const addItem = () => setItems([...items, { description: "", quantity: 1, unitPrice: 0 }]);
@@ -273,7 +293,7 @@ export default function AdminInvoiceForm() {
           </div>
           <div className="flex gap-2">
             <Button variant="outline" size="sm" className="border-gray-700 text-gray-300 hover:bg-gray-800 hover:text-white text-xs md:text-sm" onClick={handlePrint}>
-              <Printer className="w-4 h-4 mr-1 md:mr-2" />PDF
+              <Printer className="w-4 h-4 mr-1 md:mr-2" />PDF / Drucken
             </Button>
             <Button size="sm" className="bg-[#C8A96E] hover:bg-[#B8995E] text-white text-xs md:text-sm" onClick={handleSave} disabled={isPending}>
               {isPending ? <RefreshCw className="w-4 h-4 animate-spin mr-1" /> : <Save className="w-4 h-4 mr-1" />}
@@ -289,7 +309,7 @@ export default function AdminInvoiceForm() {
           <div className="lg:col-span-2 space-y-6">
             {/* Client Info */}
             <div className="bg-gray-900 border border-gray-800 rounded-2xl p-4 md:p-6">
-              <h2 className="text-white font-semibold mb-4">Kundeninformationen</h2>
+              <h2 className="text-white font-semibold mb-4">Rechnungsempfänger</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Name *</label>
@@ -309,12 +329,8 @@ export default function AdminInvoiceForm() {
                 </div>
               </div>
               <div className="mt-4">
-                <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Adresse</label>
-                <Textarea value={form.clientAddress} onChange={(e) => setForm({ ...form, clientAddress: e.target.value })} className="bg-gray-800 border-gray-700 text-white min-h-[60px]" placeholder="Straße, PLZ, Ort" />
-              </div>
-              <div className="mt-4">
-                <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Leistungsbeschreibung</label>
-                <Input value={form.eventDescription} onChange={(e) => setForm({ ...form, eventDescription: e.target.value })} className="bg-gray-800 border-gray-700 text-white" placeholder="z.B. Fotospiegel-Verleih: Classic Paket" />
+                <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Adresse (PLZ, Ort)</label>
+                <Textarea value={form.clientAddress} onChange={(e) => setForm({ ...form, clientAddress: e.target.value })} className="bg-gray-800 border-gray-700 text-white min-h-[60px]" placeholder="z.B. 65843 Sulzbach (Taunus)" />
               </div>
             </div>
 
@@ -323,7 +339,7 @@ export default function AdminInvoiceForm() {
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-white font-semibold">Positionen</h2>
                 <Button variant="outline" size="sm" className="border-gray-700 text-gray-300 hover:bg-gray-800 text-xs" onClick={addItem}>
-                  <Plus className="w-3 h-3 mr-1" />Position
+                  <Plus className="w-3 h-3 mr-1" />Position hinzufügen
                 </Button>
               </div>
               <div className="space-y-3">
@@ -331,26 +347,23 @@ export default function AdminInvoiceForm() {
                   <div key={i} className="grid grid-cols-12 gap-2 items-end">
                     <div className="col-span-12 md:col-span-5">
                       {i === 0 && <label className="text-gray-500 text-xs mb-1 block">Beschreibung</label>}
-                      <Input value={item.description} onChange={(e) => updateItem(i, "description", e.target.value)} className="bg-gray-800 border-gray-700 text-white text-sm" placeholder="Leistung" />
+                      <Input value={item.description} onChange={(e) => updateItem(i, "description", e.target.value)} className="bg-gray-800 border-gray-700 text-white text-sm" placeholder="z.B. Fotospiegel Classic Paket" />
                     </div>
                     <div className="col-span-4 md:col-span-2">
                       {i === 0 && <label className="text-gray-500 text-xs mb-1 block">Menge</label>}
-                      <Input type="number" min={1} value={item.quantity} onChange={(e) => updateItem(i, "quantity", parseInt(e.target.value) || 0)} className="bg-gray-800 border-gray-700 text-white text-sm" />
+                      <Input type="number" min={1} value={item.quantity} onChange={(e) => updateItem(i, "quantity", parseInt(e.target.value) || 1)} className="bg-gray-800 border-gray-700 text-white text-sm" />
                     </div>
-                    <div className="col-span-4 md:col-span-3">
+                    <div className="col-span-5 md:col-span-3">
                       {i === 0 && <label className="text-gray-500 text-xs mb-1 block">Einzelpreis (€)</label>}
                       <Input type="number" min={0} step={0.01} value={item.unitPrice} onChange={(e) => updateItem(i, "unitPrice", parseFloat(e.target.value) || 0)} className="bg-gray-800 border-gray-700 text-white text-sm" />
                     </div>
-                    <div className="col-span-3 md:col-span-1 flex items-center justify-center gap-2">
-                      <span className="text-gray-400 text-sm hidden md:inline">{(item.quantity * item.unitPrice).toFixed(2)}€</span>
+                    <div className="col-span-3 md:col-span-2 flex items-center justify-end gap-2">
+                      <span className="text-gray-300 text-sm font-medium">{((item.quantity || 0) * (item.unitPrice || 0)).toFixed(2)} €</span>
                       {items.length > 1 && (
                         <button onClick={() => removeItem(i)} className="text-red-400 hover:text-red-300 p-1">
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       )}
-                    </div>
-                    <div className="col-span-1 md:hidden flex items-center">
-                      <span className="text-gray-400 text-xs">{(item.quantity * item.unitPrice).toFixed(2)}€</span>
                     </div>
                   </div>
                 ))}
@@ -359,8 +372,9 @@ export default function AdminInvoiceForm() {
 
             {/* Notes */}
             <div className="bg-gray-900 border border-gray-800 rounded-2xl p-4 md:p-6">
-              <h2 className="text-white font-semibold mb-4">Notizen / Zahlungshinweis</h2>
+              <h2 className="text-white font-semibold mb-4">Zahlungshinweis</h2>
               <Textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} className="bg-gray-800 border-gray-700 text-white min-h-[80px]" />
+              <p className="text-gray-500 text-xs mt-2">Bankverbindung (N26, IBAN: DE12 1001 1001 2339 9038 26) wird automatisch in der Rechnung angezeigt.</p>
             </div>
           </div>
 
@@ -381,10 +395,29 @@ export default function AdminInvoiceForm() {
                   <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Fälligkeitsdatum</label>
                   <Input type="date" value={form.dueDate} onChange={(e) => setForm({ ...form, dueDate: e.target.value })} className="bg-gray-800 border-gray-700 text-white" />
                 </div>
-                <div>
-                  <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">MwSt.-Satz (%)</label>
-                  <Input type="number" min={0} max={100} value={form.taxRate} onChange={(e) => setForm({ ...form, taxRate: e.target.value })} className="bg-gray-800 border-gray-700 text-white" />
+
+                {/* Kleinunternehmerregelung Toggle */}
+                <div className="flex items-start gap-3 pt-2">
+                  <input
+                    type="checkbox"
+                    id="kleinunternehmer"
+                    checked={form.kleinunternehmer}
+                    onChange={(e) => setForm({ ...form, kleinunternehmer: e.target.checked, taxRate: e.target.checked ? "0" : "19" })}
+                    className="mt-0.5 w-4 h-4 accent-[#C8A96E] cursor-pointer"
+                  />
+                  <div>
+                    <label htmlFor="kleinunternehmer" className="text-white text-sm font-medium cursor-pointer">Kleinunternehmerregelung</label>
+                    <p className="text-gray-500 text-xs mt-0.5">§ 19 UStG – keine MwSt. ausweisen</p>
+                  </div>
                 </div>
+
+                {!form.kleinunternehmer && (
+                  <div>
+                    <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">MwSt.-Satz (%)</label>
+                    <Input type="number" min={0} max={100} value={form.taxRate} onChange={(e) => setForm({ ...form, taxRate: e.target.value })} className="bg-gray-800 border-gray-700 text-white" />
+                  </div>
+                )}
+
                 {isEdit && (
                   <div>
                     <label className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1.5 block">Status</label>
@@ -416,10 +449,17 @@ export default function AdminInvoiceForm() {
                   <span>Netto</span>
                   <span>{subtotal.toFixed(2)} €</span>
                 </div>
-                <div className="flex justify-between text-gray-400">
-                  <span>MwSt. ({form.taxRate}%)</span>
-                  <span>{taxAmount.toFixed(2)} €</span>
-                </div>
+                {form.kleinunternehmer ? (
+                  <div className="flex justify-between text-gray-500 text-xs italic">
+                    <span>MwSt. (§ 19 UStG)</span>
+                    <span>entfällt</span>
+                  </div>
+                ) : (
+                  <div className="flex justify-between text-gray-400">
+                    <span>MwSt. ({form.taxRate}%)</span>
+                    <span>{taxAmount.toFixed(2)} €</span>
+                  </div>
+                )}
                 <div className="flex justify-between font-bold text-white text-base pt-2 border-t border-gray-700">
                   <span>Gesamt</span>
                   <span className="text-[#C8A96E]">{total.toFixed(2)} €</span>

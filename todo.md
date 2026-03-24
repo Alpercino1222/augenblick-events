@@ -40,4 +40,11 @@
 - [x] BUG: Gewähltes Paket wird nicht im Kontaktformular/Anfrage gespeichert
 - [x] BUG: Euro-Zeichen wird als \u20ac angezeigt statt €
 - [x] BUG: NaN bei MwSt. und Gesamtbetrag in der Rechnungs-Zusammenfassung
-- [ ] BUG: FormSubmit E-Mail an info@augenblick-events.de kommt nicht an – nur Manus-Benachrichtigung
+- [x] BUG: FormSubmit E-Mail an info@augenblick-events.de kommt nicht an – nur Manus-Benachrichtigung
+
+## Rechnung Redesign
+- [x] Rechnung: Layout wie J-Company (Logo links, RECHNUNG rechts, Empfänger, Tabelle, Gesamtbetrag-Block, Bankverbindung, Footer)
+- [x] Rechnung: Kleinunternehmerregelung Checkbox (§ 19 UStG, keine MwSt.)
+- [x] Rechnung: NaN-Bug bei MwSt./Gesamtbetrag final beheben
+- [x] Rechnung: Bankverbindung N26 (IBAN: DE12 1001 1001 2339 9038 26) fest einbauen
+- [x] Rechnung: Logo sichtbar machen (kein weiß auf weiß)
