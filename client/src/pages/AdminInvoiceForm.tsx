@@ -227,16 +227,16 @@ export default function AdminInvoiceForm() {
                 <td>${i + 1}</td>
                 <td>${item.description}</td>
                 <td class="text-right">${item.quantity}</td>
-                <td class="text-right">${item.unitPrice.toFixed(2)} \u20ac</td>
-                <td class="text-right">${(item.quantity * item.unitPrice).toFixed(2)} \u20ac</td>
+                <td class="text-right">${item.unitPrice.toFixed(2)} €</td>
+                <td class="text-right">${(item.quantity * item.unitPrice).toFixed(2)} €</td>
               </tr>
             `).join("")}
           </tbody>
         </table>
         <div class="totals">
-          <div class="totals-row"><span>Nettobetrag</span><span>${subtotal.toFixed(2)} \u20ac</span></div>
-          <div class="totals-row"><span>MwSt. ${form.taxRate}%</span><span>${taxAmount.toFixed(2)} \u20ac</span></div>
-          <div class="totals-row total"><span>Gesamtbetrag</span><span>${total.toFixed(2)} \u20ac</span></div>
+          <div class="totals-row"><span>Nettobetrag</span><span>${subtotal.toFixed(2)} €</span></div>
+          <div class="totals-row"><span>MwSt. ${form.taxRate}%</span><span>${taxAmount.toFixed(2)} €</span></div>
+          <div class="totals-row total"><span>Gesamtbetrag</span><span>${total.toFixed(2)} €</span></div>
         </div>
         ${form.notes ? `<div class="notes">${form.notes.replace(/\n/g, "<br>")}</div>` : ""}
         <div class="footer">
@@ -338,11 +338,11 @@ export default function AdminInvoiceForm() {
                       <Input type="number" min={1} value={item.quantity} onChange={(e) => updateItem(i, "quantity", parseInt(e.target.value) || 0)} className="bg-gray-800 border-gray-700 text-white text-sm" />
                     </div>
                     <div className="col-span-4 md:col-span-3">
-                      {i === 0 && <label className="text-gray-500 text-xs mb-1 block">Einzelpreis (\u20ac)</label>}
+                      {i === 0 && <label className="text-gray-500 text-xs mb-1 block">Einzelpreis (€)</label>}
                       <Input type="number" min={0} step={0.01} value={item.unitPrice} onChange={(e) => updateItem(i, "unitPrice", parseFloat(e.target.value) || 0)} className="bg-gray-800 border-gray-700 text-white text-sm" />
                     </div>
                     <div className="col-span-3 md:col-span-1 flex items-center justify-center gap-2">
-                      <span className="text-gray-400 text-sm hidden md:inline">{(item.quantity * item.unitPrice).toFixed(2)}\u20ac</span>
+                      <span className="text-gray-400 text-sm hidden md:inline">{(item.quantity * item.unitPrice).toFixed(2)}€</span>
                       {items.length > 1 && (
                         <button onClick={() => removeItem(i)} className="text-red-400 hover:text-red-300 p-1">
                           <Trash2 className="w-3.5 h-3.5" />
@@ -350,7 +350,7 @@ export default function AdminInvoiceForm() {
                       )}
                     </div>
                     <div className="col-span-1 md:hidden flex items-center">
-                      <span className="text-gray-400 text-xs">{(item.quantity * item.unitPrice).toFixed(2)}\u20ac</span>
+                      <span className="text-gray-400 text-xs">{(item.quantity * item.unitPrice).toFixed(2)}€</span>
                     </div>
                   </div>
                 ))}
@@ -414,15 +414,15 @@ export default function AdminInvoiceForm() {
                 </div>
                 <div className="flex justify-between text-gray-400">
                   <span>Netto</span>
-                  <span>{subtotal.toFixed(2)} \u20ac</span>
+                  <span>{subtotal.toFixed(2)} €</span>
                 </div>
                 <div className="flex justify-between text-gray-400">
                   <span>MwSt. ({form.taxRate}%)</span>
-                  <span>{taxAmount.toFixed(2)} \u20ac</span>
+                  <span>{taxAmount.toFixed(2)} €</span>
                 </div>
                 <div className="flex justify-between font-bold text-white text-base pt-2 border-t border-gray-700">
                   <span>Gesamt</span>
-                  <span className="text-[#C8A96E]">{total.toFixed(2)} \u20ac</span>
+                  <span className="text-[#C8A96E]">{total.toFixed(2)} €</span>
                 </div>
               </div>
             </div>

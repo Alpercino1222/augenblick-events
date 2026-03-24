@@ -38,3 +38,5 @@
 - [x] Logo in Rechnung einfügen (Augenblick Events Logo im Rechnungs-Header)
 - [x] BUG: E-Mail-Benachrichtigung geht an Manus statt an info@augenblick-events.de (FormSubmit + DB dual)
 - [x] BUG: Gewähltes Paket wird nicht im Kontaktformular/Anfrage gespeichert
+- [x] BUG: Euro-Zeichen wird als \u20ac angezeigt statt €
+- [x] BUG: NaN bei MwSt. und Gesamtbetrag in der Rechnungs-Zusammenfassung
