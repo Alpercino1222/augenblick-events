@@ -40,3 +40,4 @@
 - [x] BUG: Gewähltes Paket wird nicht im Kontaktformular/Anfrage gespeichert
 - [x] BUG: Euro-Zeichen wird als \u20ac angezeigt statt €
 - [x] BUG: NaN bei MwSt. und Gesamtbetrag in der Rechnungs-Zusammenfassung
+- [ ] BUG: FormSubmit E-Mail an info@augenblick-events.de kommt nicht an – nur Manus-Benachrichtigung

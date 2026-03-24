@@ -25,8 +25,10 @@ export default function Home() {
     },
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // 1. Save to database via tRPC
     submitInquiry.mutate({
       contactName: formState.name,
       contactEmail: formState.email,
@@ -36,6 +38,31 @@ export default function Home() {
       packageSelected: formState.package || undefined,
       source: "website",
     });
+
+    // 2. Also send email directly via FormSubmit from the browser (reliable delivery)
+    try {
+      await fetch("https://formsubmit.co/ajax/info@augenblick-events.de", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formState.name,
+          email: formState.email,
+          telefon: formState.phone || "Nicht angegeben",
+          datum: formState.date || "Nicht angegeben",
+          paket: formState.package || "Kein Paket gewählt",
+          nachricht: formState.message || "Keine Nachricht",
+          _subject: `Neue Anfrage von ${formState.name}${formState.package ? ` – ${formState.package}` : ""}`,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+    } catch (err) {
+      // Email send failure is non-critical, DB save still works
+      console.warn("[FormSubmit] Client-side email failed:", err);
+    }
   };
 
   return (

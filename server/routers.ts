@@ -19,7 +19,6 @@ import {
   getNextInvoiceNumber,
 } from "./db";
 import { notifyOwner } from "./_core/notification";
-import axios from "axios";
 
 // Admin-only guard
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -57,27 +56,7 @@ const inquiryRouter = router({
         source: input.source ?? "website",
       });
 
-      // 2. Send email via FormSubmit to info@augenblick-events.de
-      try {
-        await axios.post("https://formsubmit.co/ajax/info@augenblick-events.de", {
-          name: input.contactName,
-          email: input.contactEmail,
-          phone: input.contactPhone || "Nicht angegeben",
-          date: input.eventDate || "Nicht angegeben",
-          paket: input.packageSelected || "Kein Paket gew\u00e4hlt",
-          message: input.message || "Keine Nachricht",
-          _subject: `Neue Anfrage: ${input.contactName}${input.packageSelected ? ` - ${input.packageSelected}` : ""}`,
-          _template: "table",
-        }, {
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          timeout: 10000,
-        });
-      } catch (emailErr) {
-        console.error("[FormSubmit] Email send failed:", emailErr);
-        // Don't fail the whole request if email fails
-      }
-
-      // 3. Also notify via Manus (backup)
+      // 2. Notify via Manus (backup notification)
       await notifyOwner({
         title: "Neue Anfrage eingegangen!",
         content: `${input.contactName} (${input.contactEmail}) hat eine neue Anfrage gesendet.${input.packageSelected ? ` Paket: ${input.packageSelected}` : ""}${input.eventDate ? ` Event-Datum: ${input.eventDate}` : ""}`,
