@@ -44,7 +44,19 @@ export function registerOAuthRoutes(app: Express) {
       const cookieOptions = getSessionCookieOptions(req);
       res.cookie(COOKIE_NAME, sessionToken, { ...cookieOptions, maxAge: ONE_YEAR_MS });
 
-      res.redirect(302, "/");
+      // Extract returnPath from state if present (format: base64(redirectUri|returnPath))
+      let returnPath = "/";
+      try {
+        const decoded = Buffer.from(state, "base64").toString("utf-8");
+        const parts = decoded.split("|");
+        if (parts.length >= 2 && parts[1]) {
+          returnPath = parts[1];
+        }
+      } catch {
+        // ignore, use default
+      }
+
+      res.redirect(302, returnPath);
     } catch (error) {
       console.error("[OAuth] Callback failed", error);
       res.status(500).json({ error: "OAuth callback failed" });

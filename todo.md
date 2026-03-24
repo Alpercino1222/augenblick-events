@@ -31,3 +31,6 @@
 ## Phase 6: Abschluss
 - [x] Tests schreiben (7 Tests, alle bestanden)
 - [ ] Checkpoint speichern
+
+## Bugfixes
+- [x] Nach Login wird Startseite statt Admin-Dashboard angezeigt (OAuth Redirect-Fix)

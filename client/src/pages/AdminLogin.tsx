@@ -53,7 +53,7 @@ export default function AdminLogin() {
 
           <Button
             className="w-full bg-[#C8A96E] hover:bg-[#B8995E] text-white h-12 rounded-xl font-semibold"
-            onClick={() => window.location.href = getLoginUrl()}
+            onClick={() => window.location.href = getLoginUrl("/admin")}
           >
             Mit Manus anmelden
           </Button>
