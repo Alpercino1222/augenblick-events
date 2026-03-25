@@ -23,7 +23,7 @@ interface LineItem {
   unitPrice: number;
 }
 
-const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663234853310/VNEAZQM38qzAD6TzimHaYW/logo-cropped_0bfee93e.png";
+const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663234853310/VNEAZQM38qzAD6TzimHaYW/logo-dark_0c31aedf.png";
 
 export default function AdminInvoiceForm() {
   const { user } = useAuth();
@@ -180,7 +180,7 @@ export default function AdminInvoiceForm() {
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #222; background: #fff; padding: 40px 50px; }
     .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px; }
-    .logo { height: 70px; width: auto; }
+    .logo { height: 45px; width: auto; max-width: 220px; }
     .invoice-meta { text-align: right; }
     .invoice-meta h1 { font-size: 26px; font-weight: bold; color: #111; letter-spacing: 1px; margin-bottom: 8px; }
     .invoice-meta p { font-size: 12px; color: #444; line-height: 1.7; }

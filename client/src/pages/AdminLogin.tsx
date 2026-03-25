@@ -4,7 +4,9 @@ import { Input } from "@/components/ui/input";
 import { trpc } from "@/lib/trpc";
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import { Camera, Lock, Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
+
+const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663234853310/VNEAZQM38qzAD6TzimHaYW/logo-cropped_165e020d.png";
 
 export default function AdminLogin() {
   const { user, loading } = useAuth();
@@ -30,8 +32,8 @@ export default function AdminLogin() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#C8A96E]" />
+      <div className="min-h-screen flex items-center justify-center" style={{ background: "#1a1a2e" }}>
+        <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-[#C8A96E]" />
       </div>
     );
   }
@@ -47,37 +49,43 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+    <div
+      className="min-h-screen flex items-center justify-center p-4"
+      style={{ background: "linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 50%, #0d0d1a 100%)" }}
+    >
+      <div className="w-full max-w-sm">
         {/* Logo */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#C8A96E]/10 border border-[#C8A96E]/20 mb-4">
-            <Camera className="w-8 h-8 text-[#C8A96E]" />
-          </div>
-          <h1 className="text-2xl font-bold text-white">Augenblick Events</h1>
-          <p className="text-gray-400 mt-1">Admin Dashboard</p>
+        <div className="text-center mb-6">
+          <img
+            src={LOGO_URL}
+            alt="Augenblick Events"
+            className="h-16 w-auto mx-auto filter invert"
+            style={{ filter: "brightness(0) invert(1)" }}
+          />
+          <p className="text-[#C8A96E] text-xs tracking-widest uppercase mt-2 font-medium">Admin Dashboard</p>
         </div>
 
         {/* Login Card */}
-        <div className="bg-gray-900 border border-gray-800 rounded-2xl p-8">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-[#C8A96E]/10 flex items-center justify-center">
-              <Lock className="w-5 h-5 text-[#C8A96E]" />
-            </div>
-            <div>
-              <h2 className="text-lg font-semibold text-white">Anmelden</h2>
-              <p className="text-sm text-gray-400">Nur für autorisierte Mitarbeiter</p>
-            </div>
-          </div>
+        <div
+          className="rounded-xl p-6"
+          style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(200,169,110,0.2)" }}
+        >
+          <h2 className="text-white text-base font-semibold mb-1">Anmelden</h2>
+          <p className="text-gray-400 text-xs mb-5">Nur für autorisierte Mitarbeiter</p>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-3">
             <div className="relative">
               <Input
                 type={showPassword ? "text" : "password"}
-                placeholder="Passwort eingeben"
+                placeholder="Passwort"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="bg-gray-800 border-gray-700 text-white placeholder:text-gray-500 h-12 rounded-xl pr-12"
+                className="h-10 text-sm rounded-lg pr-10"
+                style={{
+                  background: "rgba(255,255,255,0.06)",
+                  border: "1px solid rgba(255,255,255,0.12)",
+                  color: "#fff",
+                }}
                 autoComplete="current-password"
                 disabled={loginMutation.isPending}
               />
@@ -86,30 +94,31 @@ export default function AdminLogin() {
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200"
               >
-                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
 
             {error && (
-              <p className="text-red-400 text-sm">{error}</p>
+              <p className="text-red-400 text-xs">{error}</p>
             )}
 
             <Button
               type="submit"
-              className="w-full bg-[#C8A96E] hover:bg-[#B8995E] text-white h-12 rounded-xl font-semibold"
+              className="w-full h-10 text-sm font-semibold rounded-lg"
+              style={{ background: "#C8A96E", color: "#fff" }}
               disabled={loginMutation.isPending}
             >
               {loginMutation.isPending ? (
                 <span className="flex items-center gap-2">
-                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white" />
+                  <div className="animate-spin rounded-full h-3 w-3 border-b-2 border-white" />
                   Anmelden...
                 </span>
               ) : "Anmelden"}
             </Button>
           </form>
 
-          <div className="mt-6 pt-6 border-t border-gray-800 text-center">
-            <a href="/" className="text-sm text-gray-500 hover:text-gray-300 transition-colors">
+          <div className="mt-4 pt-4 border-t text-center" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
+            <a href="/" className="text-xs text-gray-500 hover:text-gray-300 transition-colors">
               ← Zurück zur Website
             </a>
           </div>
