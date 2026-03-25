@@ -14,7 +14,7 @@ import CookieBanner from "@/components/CookieBanner";
 
 export default function Home() {
   const [, navigate] = useLocation();
-  const [formState, setFormState] = useState({ name: "", email: "", phone: "", street: "", zip: "", city: "", date: "", message: "", package: "" });
+  const [formState, setFormState] = useState({ name: "", email: "", phone: "", street: "", zip: "", city: "", eventType: "", eventTypeOther: "", date: "", message: "", package: "" });
 
   const submitInquiry = trpc.inquiry.submit.useMutation({
     onSuccess: () => {
@@ -36,6 +36,7 @@ export default function Home() {
       contactStreet: formState.street || undefined,
       contactZip: formState.zip || undefined,
       contactCity: formState.city || undefined,
+      eventType: formState.eventType === "Andere" ? (formState.eventTypeOther || "Andere") : (formState.eventType || undefined),
       eventDate: formState.date || undefined,
       message: formState.message || undefined,
       packageSelected: formState.package || undefined,
@@ -55,6 +56,7 @@ export default function Home() {
           email: formState.email,
           telefon: formState.phone || "Nicht angegeben",
           adresse: [formState.street, formState.zip, formState.city].filter(Boolean).join(", ") || "Nicht angegeben",
+          art_des_events: formState.eventType === "Andere" ? (formState.eventTypeOther || "Andere") : (formState.eventType || "Nicht angegeben"),
           datum: formState.date || "Nicht angegeben",
           paket: formState.package || "Kein Paket gewählt",
           nachricht: formState.message || "Keine Nachricht",
@@ -623,8 +625,38 @@ export default function Home() {
                 />
               </div>
 
+              {/* Art des Events */}
               <div className="space-y-2">
-                <label htmlFor="street" className="text-sm font-medium text-gray-700">Straße & Hausnummer (Optional)</label>
+                <label className="text-sm font-medium text-gray-700">Art des Events</label>
+                <div className="grid grid-cols-2 gap-2">
+                  {["Hochzeit", "Geburtstag", "Firmenfeier", "Andere"].map((type) => (
+                    <button
+                      key={type}
+                      type="button"
+                      onClick={() => setFormState({ ...formState, eventType: type, eventTypeOther: type !== "Andere" ? "" : formState.eventTypeOther })}
+                      className={`h-11 rounded-xl border text-sm font-medium transition-all ${
+                        formState.eventType === type
+                          ? "bg-primary text-white border-primary shadow-md"
+                          : "bg-white text-gray-700 border-gray-200 hover:border-primary/50"
+                      }`}
+                    >
+                      {type}
+                    </button>
+                  ))}
+                </div>
+                {formState.eventType === "Andere" && (
+                  <Input
+                    type="text"
+                    value={formState.eventTypeOther}
+                    onChange={(e) => setFormState({ ...formState, eventTypeOther: e.target.value })}
+                    placeholder="Bitte beschreiben..."
+                    className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl mt-2"
+                  />
+                )}
+              </div>
+
+              <div className="space-y-2">
+                <label htmlFor="street" className="text-sm font-medium text-gray-700">Straße & Hausnummer *</label>
                 <Input 
                   id="street"
                   type="text"
@@ -632,12 +664,13 @@ export default function Home() {
                   onChange={(e) => setFormState({ ...formState, street: e.target.value })}
                   placeholder="Musterstraße 12" 
                   className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
+                  required
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
-                  <label htmlFor="zip" className="text-sm font-medium text-gray-700">PLZ (Optional)</label>
+                  <label htmlFor="zip" className="text-sm font-medium text-gray-700">PLZ *</label>
                   <Input 
                     id="zip"
                     type="text"
@@ -645,10 +678,11 @@ export default function Home() {
                     onChange={(e) => setFormState({ ...formState, zip: e.target.value })}
                     placeholder="67547" 
                     className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
+                    required
                   />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="city" className="text-sm font-medium text-gray-700">Ort (Optional)</label>
+                  <label htmlFor="city" className="text-sm font-medium text-gray-700">Ort *</label>
                   <Input 
                     id="city"
                     type="text"
@@ -656,6 +690,7 @@ export default function Home() {
                     onChange={(e) => setFormState({ ...formState, city: e.target.value })}
                     placeholder="Worms" 
                     className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
+                    required
                   />
                 </div>
               </div>
