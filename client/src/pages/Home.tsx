@@ -14,7 +14,7 @@ import CookieBanner from "@/components/CookieBanner";
 
 export default function Home() {
   const [, navigate] = useLocation();
-  const [formState, setFormState] = useState({ name: "", email: "", phone: "", date: "", message: "", package: "" });
+  const [formState, setFormState] = useState({ name: "", email: "", phone: "", street: "", zip: "", city: "", date: "", message: "", package: "" });
 
   const submitInquiry = trpc.inquiry.submit.useMutation({
     onSuccess: () => {
@@ -33,6 +33,9 @@ export default function Home() {
       contactName: formState.name,
       contactEmail: formState.email,
       contactPhone: formState.phone || undefined,
+      contactStreet: formState.street || undefined,
+      contactZip: formState.zip || undefined,
+      contactCity: formState.city || undefined,
       eventDate: formState.date || undefined,
       message: formState.message || undefined,
       packageSelected: formState.package || undefined,
@@ -51,6 +54,7 @@ export default function Home() {
           name: formState.name,
           email: formState.email,
           telefon: formState.phone || "Nicht angegeben",
+          adresse: [formState.street, formState.zip, formState.city].filter(Boolean).join(", ") || "Nicht angegeben",
           datum: formState.date || "Nicht angegeben",
           paket: formState.package || "Kein Paket gewählt",
           nachricht: formState.message || "Keine Nachricht",
@@ -617,6 +621,43 @@ export default function Home() {
                   placeholder="0176 12345678" 
                   className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
                 />
+              </div>
+
+              <div className="space-y-2">
+                <label htmlFor="street" className="text-sm font-medium text-gray-700">Straße & Hausnummer (Optional)</label>
+                <Input 
+                  id="street"
+                  type="text"
+                  value={formState.street}
+                  onChange={(e) => setFormState({ ...formState, street: e.target.value })}
+                  placeholder="Musterstraße 12" 
+                  className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-2">
+                  <label htmlFor="zip" className="text-sm font-medium text-gray-700">PLZ (Optional)</label>
+                  <Input 
+                    id="zip"
+                    type="text"
+                    value={formState.zip}
+                    onChange={(e) => setFormState({ ...formState, zip: e.target.value })}
+                    placeholder="67547" 
+                    className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label htmlFor="city" className="text-sm font-medium text-gray-700">Ort (Optional)</label>
+                  <Input 
+                    id="city"
+                    type="text"
+                    value={formState.city}
+                    onChange={(e) => setFormState({ ...formState, city: e.target.value })}
+                    placeholder="Worms" 
+                    className="bg-white border-gray-200 focus:border-primary focus:ring-primary/20 h-12 rounded-xl"
+                  />
+                </div>
               </div>
 
               <div className="space-y-2">

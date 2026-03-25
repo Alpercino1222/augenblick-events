@@ -37,6 +37,9 @@ export default function AdminInvoiceForm() {
   const prefillName = searchParams.get("name") ?? "";
   const prefillEmail = searchParams.get("email") ?? "";
   const prefillPhone = searchParams.get("phone") ?? "";
+  const prefillStreet = searchParams.get("street") ?? "";
+  const prefillZip = searchParams.get("zip") ?? "";
+  const prefillCity = searchParams.get("city") ?? "";
   const prefillEventDate = searchParams.get("eventDate") ?? "";
   const prefillPackage = searchParams.get("package") ?? "";
   const prefillInquiryId = searchParams.get("inquiryId") ? parseInt(searchParams.get("inquiryId")!) : undefined;
@@ -49,7 +52,7 @@ export default function AdminInvoiceForm() {
     clientName: prefillName,
     clientEmail: prefillEmail,
     clientPhone: prefillPhone,
-    clientAddress: "",
+    clientAddress: [prefillStreet, prefillZip && prefillCity ? `${prefillZip} ${prefillCity}` : (prefillZip || prefillCity)].filter(Boolean).join(", "),
     eventDate: prefillEventDate,
     eventDescription: prefillPackage ? `Fotospiegel-Verleih: ${prefillPackage}` : "",
     taxRate: "19",

@@ -137,7 +137,7 @@ export default function AdminInquiryDetail() {
                 <Button
                   size="sm"
                   className="bg-[#C8A96E] hover:bg-[#B8995E] text-white text-xs h-8"
-                  onClick={() => navigate(`/admin/rechnungen/neu?inquiryId=${inquiry.id}&name=${encodeURIComponent(inquiry.contactName)}&email=${encodeURIComponent(inquiry.contactEmail)}&phone=${encodeURIComponent(inquiry.contactPhone ?? "")}&eventDate=${encodeURIComponent(inquiry.eventDate ?? "")}&package=${encodeURIComponent(inquiry.packageSelected ?? "")}`)}
+                  onClick={() => navigate(`/admin/rechnungen/neu?inquiryId=${inquiry.id}&name=${encodeURIComponent(inquiry.contactName)}&email=${encodeURIComponent(inquiry.contactEmail)}&phone=${encodeURIComponent(inquiry.contactPhone ?? "")}&street=${encodeURIComponent(inquiry.contactStreet ?? "")}&zip=${encodeURIComponent(inquiry.contactZip ?? "")}&city=${encodeURIComponent(inquiry.contactCity ?? "")}&eventDate=${encodeURIComponent(inquiry.eventDate ?? "")}&package=${encodeURIComponent(inquiry.packageSelected ?? "")}`)}
                 >
                   <Plus className="w-3 h-3 mr-1" />Rechnung
                 </Button>

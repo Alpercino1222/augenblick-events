@@ -42,6 +42,10 @@ export const inquiries = mysqlTable("inquiries", {
   contactName: varchar("contactName", { length: 200 }).notNull(),
   contactEmail: varchar("contactEmail", { length: 320 }).notNull(),
   contactPhone: varchar("contactPhone", { length: 50 }),
+  // Adresse
+  contactStreet: varchar("contactStreet", { length: 200 }),
+  contactZip: varchar("contactZip", { length: 20 }),
+  contactCity: varchar("contactCity", { length: 100 }),
 
   // Event-Details
   eventDate: varchar("eventDate", { length: 50 }),

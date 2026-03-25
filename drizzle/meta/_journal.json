@@ -15,6 +15,13 @@
       "when": 1774382742370,
       "tag": "0001_high_sleepwalker",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1774405630863,
+      "tag": "0002_complete_bastion",
+      "breakpoints": true
     }
   ]
 }
