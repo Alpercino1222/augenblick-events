@@ -151,7 +151,7 @@ export default function Home() {
                   Fotospiegel & Fotobox mieten für <span className="text-primary">Hochzeiten, Partys und Events</span>
                   <br />
                   <span className="text-2xl md:text-4xl text-gray-600 font-normal mt-2 block">
-                    im Raum Alzey, Worms und Osthofen
+                    im Raum Frankenthal, Ludwigshafen, Worms & Alzey
                   </span>
                 </h1>
                 
@@ -721,7 +721,7 @@ export default function Home() {
             <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4 text-gray-900 text-center">
               Häufige Fragen zum Fotospiegel & Fotobox mieten
             </h2>
-            <p className="text-gray-600 text-center mb-12">Alles was du wissen musst – rund um unseren Fotospiegel- und Fotobox-Verleih in Alzey, Worms und Osthofen.</p>
+            <p className="text-gray-600 text-center mb-12">Alles was du wissen musst – rund um unseren Fotospiegel- und Fotobox-Verleih in Frankenthal, Ludwigshafen, Worms und Alzey.</p>
             <div className="space-y-4">
               {[
                 {
