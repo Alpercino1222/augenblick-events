@@ -773,24 +773,24 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-4xl mx-auto">
             <h2 className="font-serif text-2xl md:text-3xl font-bold mb-6 text-gray-900">
-              Fotospiegel & Fotobox mieten in Worms, Alzey und Osthofen
+              Fotospiegel & Fotobox mieten in Frankenthal, Ludwigshafen, Worms & Alzey
             </h2>
             <div className="prose prose-gray max-w-none text-gray-600 space-y-4">
               <p>
-                Du suchst einen <strong>Fotospiegel mieten in Worms</strong> oder eine <strong>Fotobox mieten in Alzey</strong>? Augenblick Events ist dein lokaler Ansprechpartner für Premium-Fotospiegel und Fotobox-Verleih in ganz Rheinhessen. Mit unserem Standort in Osthofen sind wir schnell bei dir – egal ob in Worms, Alzey, Oppenheim, Nierstein, Bingen oder Mainz.
+                Du suchst einen <strong>Fotospiegel mieten in Worms</strong>, eine <strong>Fotobox mieten in Frankenthal</strong> oder einen <strong>Magic Mirror in Ludwigshafen</strong>? Augenblick Events ist dein lokaler Ansprechpartner für Premium-Fotospiegel und Fotobox-Verleih in der gesamten Region. Mit unserem Standort in Osthofen sind wir schnell bei dir – egal ob in <strong>Frankenthal</strong>, <strong>Ludwigshafen</strong>, Worms, Alzey, Oppenheim, Nierstein, Bingen oder Mainz.
               </p>
               <p>
-                Unser <strong>Magic Mirror Fotospiegel</strong> ist das perfekte Highlight für <strong>Hochzeiten in Worms</strong>, Geburtstagsfeiern in Alzey oder Firmenfeiern in der gesamten Region Rheinhessen. Der elegante Goldrahmen, der rote Teppich und die goldenen Kordeln sorgen für einen VIP-Auftritt auf jedem Event.
+                Unser <strong>Magic Mirror Fotospiegel</strong> ist das perfekte Highlight für <strong>Hochzeiten in Frankenthal</strong>, Geburtstagsfeiern in Ludwigshafen, Firmenfeiern in Worms oder private Events in Alzey und der gesamten Region Rhein-Neckar und Rheinhessen. Der elegante Goldrahmen, der rote Teppich und die goldenen Kordeln sorgen für einen VIP-Auftritt auf jedem Event.
               </p>
               <p>
                 Im Gegensatz zu überregionalen Anbietern kennen wir die besten <strong>Hochzeitslocations in Rheinhessen</strong> – vom Weingut bis zur Eventscheune. Wir liefern pünktlich, bauen professionell auf und stehen während des gesamten Events als Ansprechpartner zur Verfügung. Nach der Feier holen wir alles wieder ab – du musst dich um nichts kümmern.
               </p>
               <p>
-                Für <strong>Fotobox mieten Osthofen</strong>, <strong>Fotospiegel mieten Worms</strong> oder <strong>Magic Mirror Alzey</strong> – kontaktiere uns jetzt und sichere dir deinen Wunschtermin für 2025 oder 2026.
+                Für <strong>Fotobox mieten Frankenthal</strong>, <strong>Fotospiegel mieten Ludwigshafen</strong>, <strong>Magic Mirror Worms</strong> oder <strong>Fotobox Alzey</strong> – kontaktiere uns jetzt und sichere dir deinen Wunschtermin für 2025 oder 2026.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              {["Fotospiegel mieten Worms", "Fotobox mieten Alzey", "Magic Mirror Osthofen", "Photobooth Rheinhessen", "Hochzeit Fotobox Worms", "Fotobox Firmenfeier Alzey", "Magic Mirror Hochzeit", "Fotospiegel leihen Mainz"].map(tag => (
+              {["Fotospiegel mieten Worms", "Fotobox mieten Frankenthal", "Magic Mirror Ludwigshafen", "Photobooth Rheinhessen", "Hochzeit Fotobox Worms", "Fotobox Firmenfeier Frankenthal", "Magic Mirror Hochzeit", "Fotospiegel leihen Alzey", "Fotobox mieten Ludwigshafen", "Magic Mirror Osthofen"].map(tag => (
                 <span key={tag} className="text-xs bg-gray-100 text-gray-600 px-3 py-1 rounded-full border border-gray-200">{tag}</span>
               ))}
             </div>
