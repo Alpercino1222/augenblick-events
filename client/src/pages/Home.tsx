@@ -714,6 +714,90 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FAQ Section - SEO optimiert */}
+      <section className="py-20 bg-gray-50">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4 text-gray-900 text-center">
+              Häufige Fragen zum Fotospiegel & Fotobox mieten
+            </h2>
+            <p className="text-gray-600 text-center mb-12">Alles was du wissen musst – rund um unseren Fotospiegel- und Fotobox-Verleih in Alzey, Worms und Osthofen.</p>
+            <div className="space-y-4">
+              {[
+                {
+                  q: "Wie weit liefert Augenblick Events den Fotospiegel?",
+                  a: "Wir liefern unseren Magic Mirror Fotospiegel und unsere Fotobox in den gesamten Raum Rheinhessen – inklusive Worms, Alzey, Osthofen, Mainz, Bingen, Bad Kreuznach, Oppenheim, Nierstein und Umgebung. Für weitere Entfernungen spreche uns einfach an."
+                },
+                {
+                  q: "Was ist im Preis für den Fotospiegel-Verleih enthalten?",
+                  a: "Im Preis enthalten sind: Lieferung, Auf- und Abbau, technische Betreuung während des Events, Requisiten-Box, individuelle Drucklayouts sowie die Online-Galerie mit allen Fotos. Keine versteckten Kosten."
+                },
+                {
+                  q: "Wie lange im Voraus muss ich buchen?",
+                  a: "Wir empfehlen eine Buchung mindestens 4–8 Wochen vor dem Event, besonders für Hochzeiten in der Hauptsaison (Mai–Oktober). Kurzfristige Buchungen sind nach Verfügbarkeit möglich – einfach anfragen!"
+                },
+                {
+                  q: "Kann ich den Fotospiegel auch für eine Firmenfeier mieten?",
+                  a: "Ja! Unser Magic Mirror eignet sich perfekt für Firmenfeiern, Weihnachtsfeiern, Jubiläen und Messen. Das Drucklayout kann mit eurem Firmenlogo individuell gestaltet werden."
+                },
+                {
+                  q: "Was ist der Unterschied zwischen Fotospiegel und Fotobox?",
+                  a: "Ein Fotospiegel (Magic Mirror) ist ein großer, eleganter Ganzkörperspiegel mit interaktivem Touchscreen – ideal für Hochzeiten und gehobene Events. Eine Fotobox ist kompakter und klassischer. Wir bieten beides an – sprich uns an, welches besser zu deinem Event passt."
+                },
+                {
+                  q: "Wie viele Ausdrucke sind inklusive?",
+                  a: "Im Classic-Paket sind 250 Ausdrucke inklusive, im Premium-Paket bis zu 500 Ausdrucke. Das reicht für die meisten Events locker aus. Jeder Gast kann sofort sein Erinnerungsfoto mitnehmen."
+                },
+                {
+                  q: "Kann ich den Fotospiegel in Worms, Alzey oder Osthofen mieten?",
+                  a: "Ja! Wir sind in Osthofen ansässig und liefern direkt nach Worms, Alzey, Osthofen und in die gesamte Umgebung. Kurze Wege bedeuten für dich günstige Lieferkosten und pünktliche Lieferung."
+                },
+              ].map((faq, i) => (
+                <details key={i} className="group bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                  <summary className="flex items-center justify-between p-6 cursor-pointer font-semibold text-gray-900 list-none">
+                    <span>{faq.q}</span>
+                    <span className="ml-4 shrink-0 text-primary group-open:rotate-180 transition-transform duration-200">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                  </summary>
+                  <div className="px-6 pb-6 text-gray-600 leading-relaxed">{faq.a}</div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Lokale SEO Sektion */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="font-serif text-2xl md:text-3xl font-bold mb-6 text-gray-900">
+              Fotospiegel & Fotobox mieten in Worms, Alzey und Osthofen
+            </h2>
+            <div className="prose prose-gray max-w-none text-gray-600 space-y-4">
+              <p>
+                Du suchst einen <strong>Fotospiegel mieten in Worms</strong> oder eine <strong>Fotobox mieten in Alzey</strong>? Augenblick Events ist dein lokaler Ansprechpartner für Premium-Fotospiegel und Fotobox-Verleih in ganz Rheinhessen. Mit unserem Standort in Osthofen sind wir schnell bei dir – egal ob in Worms, Alzey, Oppenheim, Nierstein, Bingen oder Mainz.
+              </p>
+              <p>
+                Unser <strong>Magic Mirror Fotospiegel</strong> ist das perfekte Highlight für <strong>Hochzeiten in Worms</strong>, Geburtstagsfeiern in Alzey oder Firmenfeiern in der gesamten Region Rheinhessen. Der elegante Goldrahmen, der rote Teppich und die goldenen Kordeln sorgen für einen VIP-Auftritt auf jedem Event.
+              </p>
+              <p>
+                Im Gegensatz zu überregionalen Anbietern kennen wir die besten <strong>Hochzeitslocations in Rheinhessen</strong> – vom Weingut bis zur Eventscheune. Wir liefern pünktlich, bauen professionell auf und stehen während des gesamten Events als Ansprechpartner zur Verfügung. Nach der Feier holen wir alles wieder ab – du musst dich um nichts kümmern.
+              </p>
+              <p>
+                Für <strong>Fotobox mieten Osthofen</strong>, <strong>Fotospiegel mieten Worms</strong> oder <strong>Magic Mirror Alzey</strong> – kontaktiere uns jetzt und sichere dir deinen Wunschtermin für 2025 oder 2026.
+              </p>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {["Fotospiegel mieten Worms", "Fotobox mieten Alzey", "Magic Mirror Osthofen", "Photobooth Rheinhessen", "Hochzeit Fotobox Worms", "Fotobox Firmenfeier Alzey", "Magic Mirror Hochzeit", "Fotospiegel leihen Mainz"].map(tag => (
+                <span key={tag} className="text-xs bg-gray-100 text-gray-600 px-3 py-1 rounded-full border border-gray-200">{tag}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <CookieBanner />
       
       {/* Footer */}
