@@ -206,6 +206,8 @@ export default function AdminInvoiceForm() {
     .payment p { font-size: 12px; color: #333; line-height: 1.7; }
     .footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid #ccc; font-size: 10px; color: #888; text-align: center; }
     @media print { body { padding: 20px 30px; } }
+    @page { margin: 10mm; size: A4; }
+    @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
   </style>
 </head>
 <body>

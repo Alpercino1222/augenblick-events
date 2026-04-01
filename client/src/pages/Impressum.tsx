@@ -23,7 +23,7 @@ export default function Impressum() {
 
           <h2 className="text-xl font-bold mt-8 mb-4">Kontakt</h2>
           <p>
-            Telefon: 0186 64099301<br />
+            Telefon: 0176 64099301<br />
             E-Mail: info@augenblick-events.de
           </p>
 

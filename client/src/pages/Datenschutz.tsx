@@ -41,7 +41,7 @@ export default function Datenschutz() {
             Alper Koc<br />
             Friedrich-Ebert-Straße 135c<br />
             67574 Osthofen<br /><br />
-            Telefon: 0186 64099301<br />
+            Telefon: 0176 64099301<br />
             E-Mail: info@augenblick-events.de
           </p>
 
